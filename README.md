@@ -2,8 +2,8 @@
 
 <h1 align="center">TokTach</h1>
 
-<p align="center"><b>Know your AI limits before you hit them.</b><br>
-A small bar on the side of your screen for Claude, Codex, Antigravity and Ollama.</p>
+<p align="center"><b>Keep an eye on your AI usage.</b><br>
+Claude, Codex and Antigravity limits, plus your Ollama models, in a small bar on your screen.</p>
 
 <p align="center">
 <img src="assets/pictures/badges/system.svg" alt="System: Windows">
