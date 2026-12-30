@@ -1,50 +1,48 @@
-# The AIs and what works
+# Supported AIs
 
 | AI | ⌨️ Terminal | 🖥️ App | What you see |
 |---|:---:|:---:|---|
-| **Claude** | ✅ | ✅ 🔗 | limits of 5 hours and of the week, tokens, context |
+| **Claude** | ✅ | ✅ 🔗 | 5-hour and weekly limits, tokens, context |
 | **OpenAI** (Codex) | ✅ | ✅ | limits, plan, tokens, context |
 | **Antigravity** | ✅ | ❌ | limits |
-| **Ollama** | ✅ | ✅ | models installed and in memory |
+| **Ollama** | ✅ | ✅ | installed models, models in memory |
 
-✅ by itself · 🔗 better once linked · ❌ not available
+✅ works right away · 🔗 better when linked · ❌ not available
 
 ## Claude
 
-- Terminal: Claude Code is asked for the limits, at most every 15 minutes and only after you used it.
-- App: the last percentages that the app saved on this computer, with their age. The app saves them when it opens and, for a day after you open its menu near the clock, about every 15 minutes. It does not save when the limits start again.
-- Linked: the limits come after each response of Claude Code, in the terminal and in the Code tab of the app, with the time when they start again. The link is made once, with the button or by hand: the result is the same, as [Linking Claude](linking-claude.md) tells.
-- Two accounts, one in the terminal and one in the app, have a row each.
+- **Terminal:** TokTach asks Claude Code for your limits, at most every 15 minutes and only after you have used it.
+- **App:** you see the last limits the app saved, and how old they are. The app saves them when it starts. If you open its menu near the clock, it also saves them about every 15 minutes for a day. It does not save the reset time.
+- **Linked:** limits arrive after every Claude Code answer, reset time included. This works in the terminal and in the app's Code tab. See [Linking Claude](linking-claude.md).
+- **Two accounts:** if the terminal and the app use different accounts, each gets its own row.
 
 ## OpenAI (Codex)
 
-- Terminal and app: Codex is asked for the limits every 5 minutes. One of the two is enough, because the app carries the same program.
-- Sometimes only the limit of the week is given: the one of 5 hours then says that it is waiting for data.
+TokTach asks Codex for your limits every 5 minutes. The terminal version or the app is enough: you don't need both.
+
+Sometimes Codex gives only the weekly limit. The 5-hour one then shows that it is waiting for data.
 
 ## Antigravity
 
-- Terminal: its command line program is asked every 5 minutes.
-- App: alone it is not enough. The ways found need a secret code or your credentials, so they are not used.
+TokTach asks the command line program every 5 minutes. The app alone is not enough: reading its limits would need your credentials or a secret code, and TokTach doesn't touch those.
 
 ## Ollama
 
-- It works on this computer, so it has no limits. Models, memory and use of the graphics card are shown while it is running.
+Ollama runs on your PC, so it has no limits. While it is running you see its models, the memory they take and how much of the graphics card they use.
 
-The catalog also describes other services, for which nothing is read yet: an entry in the catalog does not mean that it works.
+## AIs you are not using
 
-## The ones not in use
+You can hide the AIs you are not using now: those with numbers older than 30 minutes, and Ollama when no model is in memory. They come back when you use them again. An AI with a problem always stays visible.
 
-An AI whose numbers are more than 30 minutes old, or Ollama with no model in memory, is not in use now. A setting hides these AIs in every view, and each comes back by itself when it is used again. An AI with a problem stays, so that the problem is seen.
+## How often it asks
 
-## How often they are asked
-
-TokTach starts the installed programs, unchanged, to ask them for the limits:
-
-| Program | How often, by itself |
+| Program | How often |
 |---|---|
-| Claude Code | at most every 15 minutes, after it was used; three hours of silence after a refusal |
+| Claude Code | at most every 15 minutes, after you use it. If it refuses, TokTach waits three hours |
 | Codex and Antigravity | every 5 minutes |
 
-They ask their own service with the account of the user, as they do when they are opened, and no tokens are used. The makers of these programs have not approved TokTach. Some of their terms limit access by automatic means, so a maker could object, or limit an account, however unlikely it is. Who does not want this for Claude chooses otherwise in the settings: nothing is asked any more, or the [link](linking-claude.md) takes its place.
+TokTach starts the programs you installed, unmodified. They contact their own service with your account, just as when you open them, and use no tokens.
 
-The costs are estimates at the public prices, not a bill.
+**Good to know:** the makers of these programs have not approved TokTach. Some of their terms restrict automated access, so a maker could object or limit an account, even if that is unlikely. For Claude you can turn the questions off in the settings, or [link it](linking-claude.md) so that nothing is asked.
+
+Costs are estimates based on public prices, not a bill.

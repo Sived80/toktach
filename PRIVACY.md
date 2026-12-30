@@ -1,35 +1,41 @@
 # Privacy
 
-TokTach has no account, no telemetry and no server. It sends no data of the user to its author.
+TokTach has no account, no telemetry and no server. It never sends your data to its author.
 
 ## What it reads
 
-- The logs that the programs of the AIs keep on this computer. It takes instants, counts, limits, plan, effort and names of models. The text of the conversations passes through the reading and is never kept, shown or sent.
-- The limits that some of these programs save in a file, and the answers they give when asked. The program asked is the one installed by the user, with its own account: TokTach never reads, keeps or sends credentials.
-- The history of the percentages that the app of Claude keeps for itself: only the newest numbers and their time are taken, and not the identifier of the organization beside them.
-- For local models, what their service on this computer tells of the models installed and in memory.
+- **The logs of your AI programs.** It takes times, token counts, limits, plan, effort and model names. Your conversations are in those logs too: TokTach goes through them to find the numbers, but never keeps, shows or sends the text.
+- **Your limits,** from files these programs save or from what they answer. It asks the programs you installed, which use your account. TokTach never reads your credentials.
+- **The limits saved by the Claude app.** It takes only the latest numbers and their time, not the organization ID stored next to them.
+- **Ollama,** for the models you have installed and in memory.
 
-## What leaves the computer
+## What goes online
 
-- When TokTach asks an installed program for the limits, that program asks its own service, as it does when the user opens it. For Claude the user can turn this off, or link it: then it is asked nothing.
-- A build that has an address for its updates, as the installers of the releases do with GitHub, asks it once a day whether there is a newer version. This can be turned off in the settings. As with any request on the network, who answers sees the address of the connection.
+- **Your AI programs.** When TokTach asks them for your limits, they contact their own service, as they do when you open them. For Claude you can turn this off, or link it.
+- **Updates.** Once a day TokTach asks GitHub for a new version. You can turn this off. As with any website, GitHub sees your IP address. If you built TokTach yourself, it doesn't ask.
 
-Nothing else is sent by TokTach. On Windows its pages are drawn by WebView2, a part of the system with rules of its own; they may load nothing from outside.
+TokTach sends nothing else. On Windows its window uses WebView2, a part of the system with its own rules. Its pages can't load anything from the internet.
 
-## What it writes
+## What it saves
 
-| File | What is in it |
+| File | Content |
 |---|---|
-| settings.json, in the data folder of the program | the choices of the user |
-| read.json and answers.json, in its local data folder | instants, counts, limits, plan, names of models, and one-way marks in place of paths and identities |
-| ~/.toktach/events.log and three older ones | what happened, for who looks into a problem: outcomes, percentages and times, masked |
-| accounts.json, in its local data folder | the AIs the user wants asked nothing, and those whose two accounts are one |
-| ~/.toktach/claude-limits.json and claude-app-limits.json | the last limits of Claude in the terminal and in its app, with the name of the model and the size of its context, only if the user has linked Claude |
+| `settings.json`, in the app's data folder | your settings |
+| `read.json` and `answers.json`, in its local data folder | times, counts, limits, plan and model names. Paths and identities become one-way codes |
+| `accounts.json`, in its local data folder | which AIs not to ask, and which accounts are the same |
+| `~/.toktach/events.log` and three older ones | what happened, to help solve problems. Personal details are masked |
+| `~/.toktach/claude-limits.json` and `claude-app-limits.json` | the latest Claude limits, model and context size. Only if you linked Claude |
 
-These files stay on the computer and can be deleted at any time. A mark cannot be read back, but who already knows a path or an identity can check whether it is there. The report for who looks into a problem is made only when the user asks for it, readable or closed so that only the developer can open it, in the folder of the downloads, and goes nowhere by itself.
+These files stay on your PC and you can delete them at any time. A one-way code can't be turned back into a path or an identity, but someone who already knows one could check whether it is there.
 
-A link with Claude or Antigravity changes one entry of that program, after two presses, and is taken back from the settings or when TokTach is removed.
+## Problem reports
 
-## In the source
+A report is made only when you ask for it, and saved in your downloads. You choose whether it is readable or encrypted so that only the developer can open it. TokTach never sends it: that is up to you.
 
-Tests use invented data. tools/check_privacy.py looks for personal paths, addresses, credentials and the terms of an optional local list in every file and in the history, without repeating what it finds. tools/package.py keeps the folders of who builds the program out of it.
+## Changes to other programs
+
+Linking Claude or Antigravity changes one setting of that program, and only after you confirm. You can undo it in the settings, and uninstalling TokTach undoes it too.
+
+## In the source code
+
+Tests use invented data. `tools/check_privacy.py` looks for personal data and credentials in every file and in the history.

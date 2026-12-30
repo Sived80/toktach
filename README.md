@@ -2,8 +2,8 @@
 
 <h1 align="center">TokTach</h1>
 
-<p align="center"><b>See how much of your AI subscriptions is left, at a glance.</b><br>
-Claude, Codex, Antigravity and Ollama in one small bar on the side of your screen.</p>
+<p align="center"><b>Know your AI limits before you hit them.</b><br>
+A small bar on the side of your screen for Claude, Codex, Antigravity and Ollama.</p>
 
 <p align="center">
 <img src="assets/pictures/badges/system.svg" alt="System: Windows">
@@ -17,25 +17,25 @@ Claude, Codex, Antigravity and Ollama in one small bar on the side of your scree
 <a href="#install">Install</a> · <a href="#works-with">Works with</a> · <a href="#your-data">Your data</a> · <a href="#learn-more">Learn more</a>
 </p>
 
-![Four views in turn, with invented data: the dashboard with quotas, use and models; the bar at the top with its panel open; the bar on the right side; the settings](assets/pictures/slides.svg)
+![Four views with invented data: the dashboard, the bar at the top with its panel, the bar on the right, the settings](assets/pictures/slides.svg)
 
 ## Why TokTach
 
-![At a glance: session and week, always in sight. In time: it tells if you are going too fast. In detail: tokens and estimated cost by day and by model. Your way: any side of the screen, in dollars or euros](assets/pictures/features.svg)
+![At a glance: session and weekly limits, always in sight. In time: a warning when you are going too fast. In detail: tokens and estimated cost, by day and by model. Your way: any side of the screen, dollars or euros](assets/pictures/features.svg)
 
 ## Make it yours
 
-![The bar in six pairs of choices, one after the other: small, normal or large; numbers, bars or both; names on or off; one quota or all; every AI or only those in use; on the top, right, bottom or left side](assets/pictures/bar.svg)
+![Options of the bar: size, numbers or bars, names, one limit or all, every AI or only those in use, side of the screen](assets/pictures/bar.svg)
 
-![The panel in five: time left, hour or both; with or without the context of the last conversation; normal or large; the warning from 70, 80 or 90 percent; dollars or euros](assets/pictures/panel.svg)
+![Options of the panel: time left or hour, context, size, warning level, dollars or euros](assets/pictures/panel.svg)
 
 ## Install
 
-![Install, for your user only and without administrator rights; open, and it finds by itself the AIs already on the computer; done, with no account to make, no key to paste and nothing to set up](assets/pictures/start.svg)
+![Install: just for you, no administrator rights. Open: it finds the AIs on your PC. Done: no account, no keys, nothing to set up](assets/pictures/start.svg)
 
-**[⬇️ Download TokTach for Windows](../../releases/latest)**: take the file that ends in `setup.exe` and open it.
+**[⬇️ Download TokTach for Windows](../../releases/latest)** and open the file ending in `setup.exe`.
 
-Windows may say that it does not know the program, because the installer has no paid certificate: [what to do](docs/installing.md). It can also be [built from the source](docs/building.md).
+Windows may warn you about an unknown program, because the installer has no paid certificate. [Here is what to do](docs/installing.md). Prefer to [build it yourself](docs/building.md)? You can.
 
 ## Works with
 
@@ -46,28 +46,28 @@ Windows may say that it does not know the program, because the installer has no 
 | **Antigravity** | ✅ | ❌ | limits |
 | **Ollama** | ✅ | ✅ | models and memory |
 
-✅ by itself · 🔗 better [once linked](docs/linking-claude.md) · ❌ not available · [What works for each AI](docs/supported-ais.md)
+✅ works right away · 🔗 better [when linked](docs/linking-claude.md) · ❌ not available · [More about each AI](docs/supported-ais.md)
 
 ## Your data
 
-![It works on your computer, with no server behind it; your data stay there, without telemetry, and passwords and keys are never read; TokTach uses the internet only for its updates; the reports are masked and encrypted, made only if you ask](assets/pictures/data.svg)
+![Runs on your PC, with no server. Your data stays there: no telemetry, passwords and keys are never read. TokTach goes online for updates. Reports are encrypted, made only if you ask and never sent on their own](assets/pictures/data.svg)
 
-The programs of the AIs do their work as always, with your account: TokTach asks them for the limits, without using tokens. Everything is in [PRIVACY.md](PRIVACY.md).
+To get your limits, TokTach asks the AI programs you already have. They use your account as usual, and no tokens. The details are in [Privacy](PRIVACY.md).
 
 ## Learn more
 
-- 🧩 [The AIs and what works](docs/supported-ais.md): what is read for each one, and how often it is asked
-- 🔗 [Linking Claude](docs/linking-claude.md): fresher limits, with a button or by hand
-- 📦 [Installing](docs/installing.md): the warning of Windows, updates, how to remove it
-- 🔒 [Privacy](PRIVACY.md): what is read, written and sent
-- 🛠️ [Building](docs/building.md): from the source, with the checks
-- 🧭 [Architecture](ARCHITECTURE.md): how the program is made
+- 🧩 [Supported AIs](docs/supported-ais.md): what you see and how often it updates
+- 🔗 [Linking Claude](docs/linking-claude.md): fresher limits
+- 📦 [Installing](docs/installing.md): Windows warning, updates, uninstalling
+- 🔒 [Privacy](PRIVACY.md): what is read, saved and sent
+- 🛠️ [Building](docs/building.md): from the source
+- 🧭 [Architecture](ARCHITECTURE.md): how it works inside
 
 > [!NOTE]
-> TokTach is independent: it is not affiliated with, endorsed or sponsored by the makers of the AIs it shows, who have not approved it. [What this means for your account](docs/supported-ais.md#how-often-they-are-asked).
+> TokTach is an independent project. It is not affiliated with, endorsed or approved by the makers of these AIs. [What this means for your account](docs/supported-ais.md#how-often-it-asks).
 
 ## License
 
 Copyright (C) 2026 Sived80
 
-TokTach is free software under the GNU General Public License, version 3 only (GPL-3.0-only), without any warranty: the text is in [LICENSE](LICENSE). The components of others keep their own licenses, told in [DEPENDENCIES.md](DEPENDENCIES.md). The names of the AIs belong to their owners, who have no part in this project.
+Free software under the [GNU GPL, version 3 only](LICENSE) (GPL-3.0-only), with no warranty. Third-party components keep [their own licenses](DEPENDENCIES.md). AI names belong to their owners.

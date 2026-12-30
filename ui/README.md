@@ -110,7 +110,7 @@ The record of use, version 1:
 
 ## Rules checked by tools/check_ui.py
 
-Nothing here names the core, the catalog or a desktop shell, uses the network or storage, or adds a dependency. Nothing in the Rust workspace names this folder. The code that will join the two belongs to neither: it is the host of roadmap step 17.
+Nothing here names the core, the catalog or a desktop shell, uses the network or storage, or adds a dependency. Nothing in the Rust workspace names this folder. The code that joins the two is src-tauri.
 
 The options updateSource and onUpdate of createDashboard tell of a newer version of the app. Without them, or while the source gives null, the sign beside the version and the group of the settings do not exist. In the preview the first download fails its check and the second goes well.
 

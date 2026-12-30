@@ -1,48 +1,55 @@
 # Architecture
 
-TokTach reads what the programs of the AIs leave on this computer, turns it into one record and draws it. Each part knows as little as it can of the others.
+TokTach reads what your AI programs leave on your PC, turns it into one record and draws it. Each part knows as little as possible about the others.
 
-| Part | What it does | What it does not know |
+| Part | What it does | What it doesn't know |
 |---|---|---|
-| crates/core | the pure rules: routes, recipes, sums, limits, costs, the policy of the network exit | files, network, windows |
-| crates/http | the only network client, blocking, with the TLS of the system | what is asked and why |
-| crates/reader | reads this machine: catalog, installed programs, logs, questions, links, journal | the interface |
-| crates/cli | the command line over the reader | the interface |
-| ui | bar, panel and dashboard, plain modules and styles, no build step | where the data comes from |
-| src-tauri | the window: the only code that knows both the reader and ui | no rule about the data |
-| catalog | one JSON file for each AI: how it is found, where its numbers are, its prices | code |
-| extension | a small piece for Claude that writes the limits in a file after each response | the rest of the program |
+| `crates/core` | the pure rules: routes, sums, limits, costs, network policy | files, network, windows |
+| `crates/http` | the only network client | what is asked, and why |
+| `crates/reader` | reads this PC: programs, logs, limits, links | the interface |
+| `crates/cli` | the command line | the interface |
+| `ui` | bar, panel and dashboard, in plain JavaScript and CSS | where the data comes from |
+| `src-tauri` | the window, which joins the reader and the interface | the rules about the data |
+| `catalog` | one JSON file for each AI: how to find it, where its numbers are, its prices | code |
+| `extension` | saves the limits after each Claude Code answer | the rest of the program |
 
-The path of a reading: catalog, presence on the computer, plan of the routes, reads allowed, extraction, record, interface. The gate (tools/gate.py) checks these borders at every commit.
+`tools/gate.py` checks these borders at every commit.
 
 ## Network
 
-There is one way out, crates/core/src/egress.rs with crates/http behind it: named hosts only, limits on time and size, no redirects. The updates alone follow a redirect, among the hosts named by the build. The one exception is the look at known ports of this computer, which sends nothing. Diagnostic text holds only safe facts: method, scheme, host, status, sizes.
+- Everything goes through `crates/core/src/egress.rs`: only named hosts, with limits on time and size, and no redirects. Updates alone may follow one, between hosts fixed in the build.
+- The only exception is the check of known ports on this PC, which sends nothing.
+- Only automatic local routes run. One that needs a key or your consent is skipped.
+- If a route gives no values, the next one is tried. Values from two routes are never mixed.
+- Error messages contain only safe facts, such as host and status.
 
-Only automatic local routes run. A route that needs a key or a consent is skipped. A route that answers without values moves on to the next one, and values of two routes are never merged. A pinned route is exclusive.
+## Logs
 
-## Logs and sums
+- Files are read newest first, within limits. Anything left out is counted and reported.
+- Each reading starts where the last one stopped. One-way codes recognize a file without saving its content.
+- Each answer is counted once and priced on its own, with the prices in the catalog. If it has no price, it is reported and never counted as free.
+- Progress is saved in `read.json`. If that file is old or damaged, it is ignored and the logs are read again.
 
-- Files are read as a stream, newest first, with limits on bytes, files and rows. What is left out is counted and told, never hidden.
-- A file is recognized by one-way marks of its first bytes and of those before the point reached, so only what is new is read. A log compressed by its program is unpacked within a limit of memory and read once.
-- One digest gives the rolling sums, the days and the models. A row is counted once by its identity; a row without a whole identity stays in the totals and is counted as doubtful.
-- Each response is priced alone, with the prices and the date written in the catalog. One that cannot be priced is counted, never free.
-- The memory of what was read is saved in read.json. A file of another version, too old, too large or damaged is ignored.
+## Your AI programs
 
-## Questions to the installed programs
+All of this is in `crates/reader/src`:
 
-crates/reader/src/ask.rs starts the program of an AI, found in the PATH, with fixed arguments and a time limit. The catalog can only name a question written in the code. Every question has its pace and a long silence after a refusal; an answer without limits never replaces one that had them. Claude is asked only while the user has neither linked it nor turned the questions off: crates/reader/src/kept.rs remembers the choice. The extension writes the limits of the terminal and those of the desktop app in two files; report.rs gives two providers of one family, or one when both windows end at the same moments. Of two sources the one read last is shown.
-
-crates/reader/src/link.rs puts and takes back the links with Claude and Antigravity. It is the only code that changes something of another program: only after two presses of the user, one entry only, and written only if all the rest reads the same as before.
-
-crates/reader/src/quiet.rs is the only place that starts programs. crates/reader/src/journal.rs keeps what happened in a small file and makes the report, masked, when the user asks for it. crates/reader/src/sealed.rs closes it with the public key of the developer: the program cannot open again what it closed, and one that cannot be closed is not written. crates/reader/src/awake.rs times a reading without the sleep of the computer.
+| File | What it does |
+|---|---|
+| `ask.rs` | asks a program for its limits, with fixed arguments, a time limit and a long pause after a refusal. The catalog can only choose among questions written in the code |
+| `kept.rs` | remembers whether you turned the questions off or linked Claude |
+| `report.rs` | decides whether the terminal and the app use one account or two |
+| `link.rs` | adds and removes links. It is the only code that changes another program: one entry, after you confirm, with everything else left as it was |
+| `quiet.rs` | the only place that starts programs |
+| `journal.rs`, `sealed.rs` | keep the event log, mask the reports and encrypt them for the developer |
+| `awake.rs` | measures reading time without counting when the PC sleeps |
 
 ## Interface
 
-ui receives snapshots from a source and gives back the choices of the user; ui/README.md describes both. A pure model decides what is shown, the view draws it. The colours, the bars, the icons and the raised sheet are each in one place. The snapshot of the bar has no tokens and no money: the dashboard receives them in a record of its own.
+`ui` receives snapshots and gives back your choices: [ui/README.md](ui/README.md) describes both. A model decides what to show, the view draws it. The bar never receives tokens or costs: only the dashboard does.
 
 ## Window
 
-The thread that reads the machine sends each reading to the pages as an event. What a page may ask is listed in src-tauri/capabilities, and a page never gives a path or an address. The window saves the choices of the user; opening with the computer is asked of the system each time. src-tauri/README.md tells the details for each system.
+A separate thread reads the PC and sends each result to the pages. What a page may ask is listed in `src-tauri/capabilities`, and a page can never pass a path or an address. The details are in [src-tauri/README.md](src-tauri/README.md).
 
-The updates have four parts. update.rs has the rules and the state; release.rs reads the answer and checks the signature, which covers the file and its version; install.rs puts the file in its place; updating.rs looks once a day while the user wants it and downloads only after a press. Without an address in the settings of the build nothing starts.
+Updates have four parts, in `src-tauri/src`: `update.rs` holds the rules, `release.rs` checks the signature of the file and its version, `install.rs` puts it in place, `updating.rs` looks once a day. Nothing is downloaded until you press the button.

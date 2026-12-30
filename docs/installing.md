@@ -1,11 +1,18 @@
-# Installing, updating and removing
+# Installing
 
-The installer is among the [releases](../../../releases/latest): it is the file that ends in setup.exe. The program can also be built from the source, as [Building](building.md) tells.
+1. Download the file ending in `setup.exe` from the [latest release](../../../releases/latest).
+2. Open it. It installs for your user only, with no administrator rights.
 
-The installer is for Windows, for the present user only and without administrator rights. It is not signed with a paid certificate, so Windows may say that it protected the computer from an unknown program: More info and then Run anyway go on. Do it only with a file taken from the releases of this project.
+**If Windows says it protected your PC,** press *More info*, then *Run anyway*. The warning appears because the installer has no paid certificate. Do this only with a file downloaded from this project's releases.
 
-Linux is kept compatible and its checks pass, but the program has not been tried on a real Linux desktop yet. On Windows the installer was tried on a new machine without any AI: it installs, opens and is removed without leaving the program behind.
+## Updating
 
-To remove it use the applications of Windows. The links made with the programs of the AIs and the opening with the computer are taken back; the choices and the record of events stay, and [PRIVACY.md](../PRIVACY.md) tells where they are.
+TokTach checks for a new version once a day and installs it only when you say so. You can turn this off in the settings. If you built it yourself, it doesn't check.
 
-The installer of a release looks for its updates by itself. A program built from the source has no address for them, and asks nobody.
+## Uninstalling
+
+Remove it from the Windows apps list. This also undoes the links with your AIs and the automatic start. Your settings and the event log stay: [Privacy](../PRIVACY.md) tells you where to find them.
+
+## Linux
+
+The code passes its tests on Linux, but nobody has tried it on a real desktop yet. For now you have to [build it yourself](building.md).
