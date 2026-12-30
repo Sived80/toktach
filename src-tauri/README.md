@@ -64,7 +64,7 @@ python -B tools/package.py cargo tauri build --config public.conf.json
 | plugins.updater.address | the encrypted address of the description of the last version |
 | plugins.updater.hosts | the names of the only hosts that may answer: that of the address, and those where it sends for the files |
 
-An entry missing, or one more that is not in the table, and the updates stay off. The description of the last version is a JSON file with version (three numbers), notes, and platforms: for each system, such as windows-x86_64 or linux-x86_64, the url of its file and its signature. `python -B tools/latest.py INSTALLER NOTES` writes it for Windows, and refuses a signature made for another file or version. The version is also inside the signature, which the command line of Tauri writes, and has to be the same. On Linux only the AppImage updates itself.
+An entry missing, or one more that is not in the table, and the updates stay off. The description of the last version is a JSON file with version (three numbers), notes, and platforms: for each system, such as windows-x86_64 or linux-x86_64, the url of its file and its signature. `python -B tools/latest.py INSTALLER NOTES` writes it for Windows, and refuses a signature made for another file or version. The version is also inside the signature, which the command line of Tauri writes, and has to be the same. On Linux only the AppImage updates itself. A release also carries a copy of the installer named TokTach-setup.exe, for the download button of the project page.
 
 ## The key of the reports
 

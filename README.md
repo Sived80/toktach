@@ -33,9 +33,9 @@ Claude, Codex and Antigravity limits, plus your Ollama models, in a small bar on
 
 ![Install: just for you, no administrator rights. Open: it finds the AIs on your PC. Done: no account, no keys, nothing to set up](assets/pictures/start.svg)
 
-**[⬇️ Download TokTach for Windows](../../releases/latest)** and open the file ending in `setup.exe`.
-
-Windows may warn you about an unknown program, because the installer has no paid certificate. [Here is what to do](docs/installing.md). Prefer to [build it yourself](docs/building.md)? You can.
+<p><a href="../../releases/latest/download/TokTach-setup.exe"><img align="left" src="assets/pictures/download.svg" alt="Download for Windows"></a>
+Windows may warn you about an unknown program: <a href="docs/installing.md">here is what to do</a>.<br>
+Prefer the source? <a href="docs/building.md">Build it yourself</a>.</p>
 
 ## Works with
 

@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   quality:
+    # A private main only receives commits already checked on their branch, and private minutes are few.
+    if: ${{ !(github.event.repository.private && github.event_name == 'push' && github.ref == 'refs/heads/main') }}
     strategy:
       fail-fast: false
       matrix:
