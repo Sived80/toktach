@@ -1,0 +1,15 @@
+[package]
+name = "monitor-http"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "GPL-3.0-only"
+publish = false
+description = "The real network transport behind the single exit point: blocking HTTP with the system TLS."
+
+# Approved one by one. Only what is needed: no default features
+# (no second TLS stack), no compression, no JSON helpers, no cookie jar, and no bundled root
+# certificates: the roots are the ones of the operating system (set in the code).
+[dependencies]
+monitor-core = { path = "../core" }
+ureq = { version = "3", default-features = false, features = ["native-tls-no-default"] }

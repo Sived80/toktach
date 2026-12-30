@@ -1,0 +1,12 @@
+body { margin: 0; background: #0b0b0e; }
+#page { position: fixed; inset: 0; overflow: auto; scrollbar-color: #44444c #0b0b0e; }
+/* Over the dashboard, in the part that its settings leave free */
+#stage { position: fixed; z-index: 3; inset: 0 var(--tt-aside) 0 0; pointer-events: none; }
+#stage > * { pointer-events: auto; }
+@media (max-width: 679px) {
+  #stage { inset: 0 0 calc(100vh - var(--tt-above)) 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #stage > * { animation: arrive 260ms ease-out; }
+  @keyframes arrive { from { opacity: 0; } }
+}

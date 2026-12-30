@@ -1,0 +1,5 @@
+{
+  "name": "toktach-limits",
+  "version": "0.1.0",
+  "description": "Writes the present limits of the account to a small file for TokTach"
+}

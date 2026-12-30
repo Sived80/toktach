@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "common_use_rank": 10,
+  "category": "api",
+  "detect": {
+    "executables": [],
+    "paths": [],
+    "env_names": ["OPENROUTER_API_KEY", "OPENROUTER_MANAGEMENT_API_KEY"],
+    "local_ports": [],
+    "processes": []
+  },
+  "routes": [
+    {
+      "id": "openrouter-key-limits",
+      "source_level": "L1",
+      "effort": "C",
+      "auth": "api_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "first_round",
+      "hosts": ["openrouter.ai"],
+      "endpoints": ["GET /api/v1/key"],
+      "measures": ["key credit limit", "limit remaining (null means unlimited)", "usage today, this week, this month", "enforced budgets", "free-model request counts"],
+      "verified_at": "2026-10-22",
+      "confidence": "medium",
+      "notes": "Official, no inference cost. A spent key limit is reported as 402 on one page and 403 on another: check the live response; error.metadata.limit_source tells key from account balance."
+    },
+    {
+      "id": "openrouter-credits",
+      "source_level": "L1",
+      "effort": "D",
+      "auth": "admin_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["openrouter.ai"],
+      "endpoints": ["GET /api/v1/credits"],
+      "measures": ["total credits purchased and used for the account"],
+      "verified_at": "2026-10-22",
+      "confidence": "medium",
+      "notes": "Needs a management key, not a normal inference key."
+    }
+  ]
+}

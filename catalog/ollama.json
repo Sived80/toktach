@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "ollama",
+  "name": "Ollama (local models)",
+  "common_use_rank": 12,
+  "category": "local",
+  "detect": {
+    "executables": ["ollama"],
+    "paths": ["~/.ollama"],
+    "env_names": ["OLLAMA_HOST", "OLLAMA_API_KEY"],
+    "local_ports": [11434],
+    "processes": ["ollama", "ollama app"]
+  },
+  "routes": [
+    {
+      "id": "ollama-local",
+      "source_level": "L2",
+      "effort": "A",
+      "auth": "none",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "first_round",
+      "hosts": ["127.0.0.1"],
+      "port": 11434,
+      "endpoints": ["GET /api/tags", "GET /api/ps", "GET /api/version"],
+      "reads": [
+        {
+          "endpoint": "GET /api/version",
+          "recipe": {
+            "id": "ollama-version",
+            "fields": [{"name": "version", "json": "/version", "transform": "text"}]
+          }
+        },
+        {
+          "endpoint": "GET /api/tags",
+          "recipe": {
+            "id": "ollama-installed",
+            "fields": [
+              {"name": "installed", "json": "/models/*", "transform": "count"},
+              {"name": "installed_bytes", "json": "/models/*/size", "transform": "sum"}
+            ]
+          }
+        },
+        {
+          "endpoint": "GET /api/ps",
+          "recipe": {
+            "id": "ollama-loaded",
+            "fields": [
+              {"name": "loaded", "json": "/models/*", "transform": "count"},
+              {"name": "loaded_bytes", "json": "/models/*/size", "transform": "sum"},
+              {"name": "model_names", "json": "/models/*/name", "transform": "texts"},
+              {"name": "model_bytes", "json": "/models/*/size", "transform": "numbers"},
+              {"name": "model_gpu_bytes", "json": "/models/*/size_vram", "transform": "numbers"},
+              {"name": "model_unloads_at", "json": "/models/*/expires_at", "transform": "instants"}
+            ]
+          }
+        }
+      ],
+      "measures": ["installed models and sizes", "models loaded in memory with memory size and unload time", "server version"],
+      "verified_at": "2026-10-22",
+      "confidence": "medium",
+      "notes": "Loopback only, short timeout (1 s). No quota exists: show models and memory, never invented percentages. The meaning of size_vram and expires_at is inferred from the field names, not from the docs. If OLLAMA_HOST points elsewhere it leaves the machine: treat that as a consent case. Ollama cloud (ollama.com/api with a key) is a different route, not catalogued yet."
+    }
+  ]
+}

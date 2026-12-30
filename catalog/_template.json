@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "my-ai",
+  "name": "My custom AI (manual mode, effort E)",
+  "common_use_rank": 1000,
+  "category": "api",
+  "detect": {
+    "executables": [],
+    "paths": [],
+    "env_names": ["MY_AI_API_KEY"],
+    "local_ports": [],
+    "processes": []
+  },
+  "routes": [
+    {
+      "id": "my-ai-custom",
+      "source_level": "L1",
+      "effort": "E",
+      "auth": "api_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "unknown",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["api.example.com"],
+      "endpoints": ["GET /v1/balance"],
+      "measures": ["what the endpoint reports"],
+      "verified_at": "2026-10-22",
+      "confidence": "unverified",
+      "notes": "Copy this file to catalog/user/<id>.json and edit it. Same format as the built-in entries: a user entry with the same id overrides the built-in one."
+    }
+  ]
+}

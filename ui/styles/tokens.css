@@ -1,0 +1,34 @@
+/* Every colour and measure of the widget and of the dashboard. Change the look here. */
+/* For the host too: the open settings take a column on the right, or in a narrow window all that is below a strip */
+:root { --tt-aside: 312px; --tt-above: 270px; }
+
+.tt-root {
+  --tt-line: rgb(255 255 255 / 9%);
+  --tt-raised-more: rgb(255 255 255 / 10%);
+  --tt-list: #131318;
+  --tt-ground: #0b0b0e;
+  --tt-raised-top: #1d1d24;
+  --tt-raised-low: #15151a;
+  --tt-text: #f4f4f6;
+  --tt-muted: #a3a3ad;
+  --tt-shadow: 0 12px 28px -12px rgb(0 0 0 / 55%);
+
+  --tt-on: #2563eb;
+  --tt-warning: #f2b13c;
+  --tt-critical: #f26d6d;
+
+  --tt-accent-1: #60a5fa;
+  --tt-accent-2: #fbbf24;
+  --tt-accent-3: #34d399;
+  --tt-accent-4: #c084fc;
+  --tt-accent-5: #fb7185;
+  --tt-accent-6: #22d3ee;
+
+  --tt-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --tt-size: 13px;
+  --tt-radius: 16px;
+  --tt-gap: 8px;
+  --tt-card-width: 312px;
+  --tt-card-height: 168px;
+  --tt-fast: 130ms;
+}

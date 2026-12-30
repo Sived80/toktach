@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "id": "antigravity",
+  "name": "Google Antigravity",
+  "common_use_rank": 13,
+  "category": "coding-tool",
+  "detect": {
+    "executables": ["agy"],
+    "paths": ["~/.gemini/antigravity", "~/.gemini/antigravity-cli"],
+    "env_names": ["GEMINI_CLI_HOME"],
+    "local_ports": [],
+    "processes": ["antigravity", "agy"]
+  },
+  "routes": [
+    {
+      "id": "antigravity-local-logs",
+      "source_level": "L2",
+      "effort": "A",
+      "auth": "none",
+      "official": false,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "estimated",
+      "status": "first_round",
+      "hosts": [],
+      "endpoints": [],
+      "measures": ["tokens by category over the last 5 hours and 7 days, app and command line apart (estimated)", "used percent of the 5-hour and weekly limits of the Gemini models"],
+      "verified_at": "2026-12-27",
+      "confidence": "medium",
+      "notes": "Reads only transcript.jsonl of each conversation: the other logs repeat the same steps. The format is internal to the program and can change. Cached tokens are outside input. A step written again with other values keeps the first ones. There is no quota in these files: the limits come from the usage command of the installed command line program, and are those of its first group of models.",
+      "reads": [
+        {
+          "snapshot": {
+            "id": "told",
+            "dir": "~/.toktach",
+            "file": "antigravity-limits.json",
+            "written_by": "toktach",
+            "time": "/at",
+            "time_in": "milliseconds"
+          },
+          "limits": [
+            {"id": "five_hour", "left_fraction": "/quota/gemini-5h/remaining_fraction", "window_minutes": 300, "resets_at": "/quota/gemini-5h/reset_time"},
+            {"id": "seven_day", "left_fraction": "/quota/gemini-weekly/remaining_fraction", "window_minutes": 10080, "resets_at": "/quota/gemini-weekly/reset_time"}
+          ]
+        },
+        {
+          "answer": {"id": "present", "question": "antigravity-usage", "items": "/command/data/groups/0/buckets"},
+          "limits": [
+            {"id": "five_hour", "only": {"json": "/id", "equals": "gemini-5h"}, "left_fraction": "/remaining_fraction", "window_minutes": 300, "resets_at": "/reset_time"},
+            {"id": "seven_day", "only": {"json": "/id", "equals": "gemini-weekly"}, "left_fraction": "/remaining_fraction", "window_minutes": 10080, "resets_at": "/reset_time"}
+          ]
+        },
+        {
+          "jsonl": {
+            "id": "app",
+            "dir": "~/.gemini/antigravity/brain",
+            "file": "transcript.jsonl",
+            "time": "/created_at",
+            "identity": ["/step_index"],
+            "identity_scope": "file"
+          },
+          "sums": {
+            "windows": [18000, 604800],
+            "fields": [
+              {"name": "input", "json": "/input_tokens"},
+              {"name": "cache_read", "json": "/cache_read_tokens"},
+              {"name": "output", "json": "/output_tokens"}
+            ]
+          }
+        },
+        {
+          "jsonl": {
+            "id": "agy",
+            "dir": "~/.gemini/antigravity-cli/brain",
+            "file": "transcript.jsonl",
+            "time": "/created_at",
+            "identity": ["/step_index"],
+            "identity_scope": "file"
+          },
+          "sums": {
+            "windows": [18000, 604800],
+            "fields": [
+              {"name": "input", "json": "/input_tokens"},
+              {"name": "cache_read", "json": "/cache_read_tokens"},
+              {"name": "output", "json": "/output_tokens"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "antigravity-offline-conversations",
+      "source_level": "L2",
+      "effort": "A",
+      "auth": "none",
+      "official": false,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "first_round",
+      "hosts": [],
+      "endpoints": [],
+      "measures": ["conversation count from the local database (this is not a quota)"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Read-only count of conversations in ~/.gemini/antigravity-cli/conversations/*.db. Shows presence and activity only: never present it as quota."
+    },
+    {
+      "id": "antigravity-cli-report",
+      "source_level": "L2",
+      "effort": "B",
+      "auth": "none",
+      "official": false,
+      "consent_required": true,
+      "terms_risk": "low",
+      "provenance": "measured",
+      "status": "first_round",
+      "hosts": ["127.0.0.1"],
+      "endpoints": [],
+      "measures": ["quota groups with remaining fraction and reset time"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Uses the local agy server or its printed usage report (agy 1.1.11 or later; 1.2.2 and later need a local CSRF token). Starting the CLI launches a process, so it needs consent. remaining_fraction is what is LEFT: used = 1 - value."
+    },
+    {
+      "id": "antigravity-remote",
+      "source_level": "L3",
+      "effort": "B",
+      "auth": "oauth",
+      "official": false,
+      "consent_required": true,
+      "terms_risk": "unknown",
+      "provenance": "measured",
+      "status": "first_round",
+      "hosts": ["cloudcode-pa.googleapis.com"],
+      "endpoints": [],
+      "measures": ["quota buckets per model group with remaining fraction and reset time"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Internal endpoint. Use ONLY a token that is still valid and NEVER refresh it: a competitor extracts the OAuth client secret from the installed binary, which this project will not do. If the token expired, tell the user to open Antigravity. Terms not read."
+    }
+  ]
+}

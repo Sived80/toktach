@@ -1,0 +1,6 @@
+{
+  "identifier": "dashboard",
+  "description": "The dashboard: it receives the data, keeps the choices of the user, links the programs that must tell their limits, installs a newer version, opens the program with the computer, opens the texts of the licenses and asks for the report of what happened.",
+  "windows": ["dashboard"],
+  "permissions": ["core:event:allow-listen", "allow-start", "allow-keep", "allow-link", "allow-export", "allow-read", "allow-startup", "allow-update"]
+}

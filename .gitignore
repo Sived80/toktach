@@ -1,0 +1,25 @@
+# local scratch and build output
+target/
+src-tauri/gen/
+src-tauri/permissions/
+node_modules/
+*.log
+.env
+*.key
+*.pem
+__pycache__/
+tools/denylist.local.txt
+tools/alias-map.local.txt
+tools/privacy.local.txt
+.private-export/
+test.pdf
+*.pdf
+.env.*
+*.pfx
+*.p12
+*.dmp
+*.sqlite*
+*.db
+*.zip
+*.exe
+*.msi

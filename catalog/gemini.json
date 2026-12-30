@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "gemini",
+  "name": "Google Gemini (API, CLI)",
+  "common_use_rank": 3,
+  "category": "assistant",
+  "detect": {
+    "executables": ["gemini"],
+    "paths": ["~/.gemini"],
+    "env_names": ["GEMINI_API_KEY", "GOOGLE_API_KEY"],
+    "local_ports": [],
+    "processes": ["gemini"]
+  },
+  "routes": [
+    {
+      "id": "gemini-no-usage-endpoint",
+      "source_level": "L1",
+      "effort": "C",
+      "auth": "api_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "absent",
+      "status": "later",
+      "hosts": [],
+      "endpoints": [],
+      "measures": [],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "No documented endpoint that reports remaining quota for the Gemini API key was found. Limits depend on tier (Free, Tier 1-3) and are shown in AI Studio. Google Cloud quota tooling not researched (gap)."
+    },
+    {
+      "id": "gemini-429-retry-info",
+      "source_level": "L1",
+      "effort": "C",
+      "auth": "api_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["generativelanguage.googleapis.com"],
+      "endpoints": [],
+      "measures": ["retry delay and the violated quota on a 429 RESOURCE_EXHAUSTED error"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Reactive, not monitoring: the error body carries RetryInfo (retryDelay) and QuotaFailure. Forum reports of 429 at low usage show the dashboard and the enforced quota can disagree: never present as exact."
+    },
+    {
+      "id": "gemini-cli-session",
+      "source_level": "L3",
+      "effort": "B",
+      "auth": "session",
+      "official": false,
+      "consent_required": true,
+      "terms_risk": "unknown",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": [],
+      "endpoints": [],
+      "measures": ["quota windows reported through the Gemini CLI login (not read yet)"],
+      "verified_at": "2026-10-22",
+      "confidence": "unverified",
+      "notes": "A competitor reads an OAuth-backed quota API with the Gemini CLI credentials. Endpoint, fields and terms not read yet."
+    }
+  ]
+}

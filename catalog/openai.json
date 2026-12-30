@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "id": "openai",
+  "name": "OpenAI (ChatGPT, API, Codex)",
+  "common_use_rank": 2,
+  "category": "assistant",
+  "detect": {
+    "executables": ["codex"],
+    "paths": ["~/.codex"],
+    "env_names": ["OPENAI_API_KEY", "CODEX_HOME"],
+    "local_ports": [],
+    "processes": ["chatgpt", "codex"]
+  },
+  "routes": [
+    {
+      "id": "openai-admin-costs",
+      "source_level": "L1",
+      "effort": "D",
+      "auth": "admin_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["api.openai.com"],
+      "endpoints": ["GET /v1/organization/costs"],
+      "measures": ["daily cost in USD by project and line item", "daily token usage by model"],
+      "verified_at": "2026-10-22",
+      "confidence": "medium",
+      "notes": "Admin API key (organization owners). Daily buckets only. The costs endpoint is the one OpenAI recommends for money; the usage endpoint may not reconcile exactly. Exact path prefix not confirmed on a live call."
+    },
+    {
+      "id": "openai-response-headers",
+      "source_level": "L1",
+      "effort": "C",
+      "auth": "api_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["api.openai.com"],
+      "endpoints": [],
+      "measures": ["requests and tokens remaining with reset times (x-ratelimit headers)", "retry-after on 429"],
+      "verified_at": "2026-10-22",
+      "confidence": "medium",
+      "notes": "Headers come with every real request, so reading them costs a call: opt-in. Reasoning tokens count against the limit even when invisible in the answer."
+    },
+    {
+      "id": "openai-codex-session",
+      "source_level": "L3",
+      "effort": "B",
+      "auth": "session",
+      "official": false,
+      "consent_required": true,
+      "terms_risk": "unknown",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["chatgpt.com"],
+      "endpoints": ["GET /backend-api/wham/usage"],
+      "measures": ["session and weekly windows (used percent, reset time, window length)", "individual spend limit", "credit balance"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Internal endpoint used by the Codex CLI login. Classify windows by length (a day or more is weekly), never by slot order. If the token is rejected, ask the owner CLI to refresh it; never rewrite its file. Terms not read."
+    },
+    {
+      "id": "openai-codex-local-logs",
+      "source_level": "L2",
+      "effort": "A",
+      "auth": "none",
+      "official": false,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "estimated",
+      "status": "later",
+      "hosts": [],
+      "endpoints": [],
+      "measures": ["tokens by category over the last 5 hours and 7 days (estimated)", "used percent, window length and reset time of the main limit, as last written by the program", "context of the last conversation, with its model and effort", "plan of the account"],
+      "verified_at": "2026-12-27",
+      "confidence": "medium",
+      "notes": "Reads the sessions of the command line program on this machine, archived ones apart. The format is internal to the program and can change. The sums add one row for each response; sessions of older versions without those rows are not in them. Cached and cache-written tokens are already inside input, and reasoning is already inside output. The cost is what the same tokens would cost at the standard public prices of the API, on the date of the prices; the logs do not say the speed or how long a cache write lasts, so the standard speed and the shorter write are assumed. A subscription is not charged this way. The present limits come from the installed program, asked through the server it offers to the programs of this machine, which its help calls experimental; without it, they are the ones the service sent with the last answer, so use elsewhere since then is not in them; the order of the two windows can change, so look at their minutes. Rows of other limits are left out. Older sessions compressed as .zst are read too. A Codex home moved with CODEX_HOME is not found.",
+      "prices": {
+        "currency": "USD",
+        "verified_at": "2026-12-30",
+        "models": {
+          "gpt-6.3-astra": {"rates": {"input": 8, "cached_input": 0.4, "cache_write": 10, "output": 40}, "long": {"above": 272000, "rates": {"input": 16, "cached_input": 0.8, "cache_write": 20, "output": 60}}},
+          "gpt-6.2-astra": {"rates": {"input": 8, "cached_input": 0.4, "cache_write": 10, "output": 40}, "long": {"above": 272000, "rates": {"input": 16, "cached_input": 0.8, "cache_write": 20, "output": 60}}},
+          "gpt-6-astra": {"rates": {"input": 10, "cached_input": 1, "cache_write": 12.5, "output": 50}, "long": {"above": 272000, "rates": {"input": 20, "cached_input": 2, "cache_write": 25, "output": 75}}},
+          "gpt-6.2-sol": {"rates": {"input": 2, "cached_input": 0.1, "cache_write": 2.5, "output": 10}, "long": {"above": 272000, "rates": {"input": 4, "cached_input": 0.2, "cache_write": 5, "output": 15}}},
+          "gpt-6.1-sol": {"rates": {"input": 2, "cached_input": 0.1, "cache_write": 2.5, "output": 10}, "long": {"above": 272000, "rates": {"input": 4, "cached_input": 0.2, "cache_write": 5, "output": 15}}},
+          "gpt-6-sol": {"rates": {"input": 2, "cached_input": 0.2, "cache_write": 2.5, "output": 10}, "long": {"above": 272000, "rates": {"input": 4, "cached_input": 0.4, "cache_write": 5, "output": 15}}},
+          "gpt-6.1-terra": {"rates": {"input": 1, "cached_input": 0.05, "cache_write": 1.25, "output": 5}, "long": {"above": 272000, "rates": {"input": 2, "cached_input": 0.1, "cache_write": 2.5, "output": 7.5}}},
+          "gpt-6-luna": {"rates": {"input": 0.1, "cached_input": 0.01, "cache_write": 0.125, "output": 0.5}, "long": {"above": 272000, "rates": {"input": 0.2, "cached_input": 0.02, "cache_write": 0.25, "output": 0.75}}},
+          "gpt-5.6-sol": {"rates": {"input": 5, "cached_input": 0.5, "cache_write": 6.25, "output": 30}, "long": {"above": 272000, "rates": {"input": 10, "cached_input": 1, "cache_write": 12.5, "output": 45}}},
+          "gpt-5.6-terra": {"rates": {"input": 2, "cached_input": 0.2, "cache_write": 2.5, "output": 12}, "long": {"above": 272000, "rates": {"input": 4, "cached_input": 0.4, "cache_write": 5, "output": 18}}},
+          "gpt-5.6-luna": {"rates": {"input": 0.2, "cached_input": 0.02, "cache_write": 0.25, "output": 1.2}, "long": {"above": 272000, "rates": {"input": 0.4, "cached_input": 0.04, "cache_write": 0.5, "output": 1.8}}},
+          "gpt-5.5": {"rates": {"input": 5, "cached_input": 0.5, "output": 30}, "long": {"above": 272000, "rates": {"input": 10, "cached_input": 1, "output": 45}}},
+          "gpt-5.4": {"rates": {"input": 2.5, "cached_input": 0.25, "output": 15}, "long": {"above": 272000, "rates": {"input": 5, "cached_input": 0.5, "output": 22.5}}},
+          "gpt-5.4-mini": {"rates": {"input": 0.75, "cached_input": 0.075, "output": 4.5}},
+          "gpt-5.3-codex": {"rates": {"input": 1.75, "cached_input": 0.175, "output": 14}},
+          "gpt-5.2": {"rates": {"input": 1.75, "cached_input": 0.175, "output": 14}},
+          "gpt-5.1": {"rates": {"input": 1.25, "cached_input": 0.125, "output": 10}}
+        }
+      },
+      "reads": [
+        {
+          "answer": {"id": "present", "question": "codex-limits", "plan": "/0/result/rateLimits/planType"},
+          "limits": [
+            {"id": "primary", "used_percent": "/0/result/rateLimits/primary/usedPercent", "window_minutes": "/0/result/rateLimits/primary/windowDurationMins", "resets_at": "/0/result/rateLimits/primary/resetsAt"},
+            {"id": "secondary", "used_percent": "/0/result/rateLimits/secondary/usedPercent", "window_minutes": "/0/result/rateLimits/secondary/windowDurationMins", "resets_at": "/0/result/rateLimits/secondary/resetsAt"}
+          ]
+        },
+        {
+          "jsonl": {
+            "id": "usage",
+            "dir": "~/.codex/sessions",
+            "file": "*.jsonl",
+            "time": "/timestamp",
+            "identity": ["/payload/response_id"],
+            "identity_scope": "all"
+          },
+          "sums": {
+            "windows": [18000, 604800],
+            "fields": [
+              {"name": "input", "json": "/payload/usage/input_tokens", "counts_as": "input"},
+              {"name": "cached_input", "json": "/payload/usage/cached_input_tokens", "inside": "input", "counts_as": "cached"},
+              {"name": "cache_write", "json": "/payload/usage/cache_write_input_tokens", "inside": "input"},
+              {"name": "output", "json": "/payload/usage/output_tokens", "counts_as": "output"},
+              {"name": "reasoning", "json": "/payload/usage/reasoning_output_tokens", "inside": "output"}
+            ],
+            "cost": {"model": "/payload/model", "prompt": ["input"]}
+          },
+          "limits": [
+            {
+              "id": "primary",
+              "only": {"json": "/payload/rate_limits/limit_id", "equals": "codex"},
+              "used_percent": "/payload/rate_limits/primary/used_percent",
+              "window_minutes": "/payload/rate_limits/primary/window_minutes",
+              "resets_at": "/payload/rate_limits/primary/resets_at"
+            },
+            {
+              "id": "secondary",
+              "only": {"json": "/payload/rate_limits/limit_id", "equals": "codex"},
+              "used_percent": "/payload/rate_limits/secondary/used_percent",
+              "window_minutes": "/payload/rate_limits/secondary/window_minutes",
+              "resets_at": "/payload/rate_limits/secondary/resets_at"
+            }
+          ],
+          "context": {
+            "used": "/payload/info/last_token_usage/total_tokens",
+            "size": "/payload/info/model_context_window",
+            "model": "/payload/model",
+            "effort": "/payload/effort",
+            "not_when": "/payload/source/subagent"
+          },
+          "plan": "/payload/rate_limits/plan_type"
+        },
+        {
+          "jsonl": {
+            "id": "archived",
+            "dir": "~/.codex/archived_sessions",
+            "file": "*.jsonl",
+            "time": "/timestamp",
+            "identity": ["/payload/response_id"],
+            "identity_scope": "all"
+          },
+          "sums": {
+            "windows": [18000, 604800],
+            "fields": [
+              {"name": "input", "json": "/payload/usage/input_tokens", "counts_as": "input"},
+              {"name": "cached_input", "json": "/payload/usage/cached_input_tokens", "inside": "input", "counts_as": "cached"},
+              {"name": "cache_write", "json": "/payload/usage/cache_write_input_tokens", "inside": "input"},
+              {"name": "output", "json": "/payload/usage/output_tokens", "counts_as": "output"},
+              {"name": "reasoning", "json": "/payload/usage/reasoning_output_tokens", "inside": "output"}
+            ],
+            "cost": {"model": "/payload/model", "prompt": ["input"]}
+          }
+        }
+      ]
+    }
+  ]
+}

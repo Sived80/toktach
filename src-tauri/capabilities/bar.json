@@ -1,0 +1,6 @@
+{
+  "identifier": "bar",
+  "description": "The docked bar: it receives the data, says how large it is and opens the dashboard.",
+  "windows": ["bar"],
+  "permissions": ["core:event:allow-listen", "allow-start", "allow-fit", "allow-open-dashboard", "allow-bar-menu"]
+}

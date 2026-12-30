@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "xai",
+  "name": "xAI (Grok)",
+  "common_use_rank": 9,
+  "category": "assistant",
+  "detect": {
+    "executables": ["grok"],
+    "paths": ["~/.grok"],
+    "env_names": ["XAI_API_KEY", "XAI_MANAGEMENT_API_KEY", "GROK_HOME"],
+    "local_ports": [],
+    "processes": ["grok"]
+  },
+  "routes": [
+    {
+      "id": "xai-management-billing",
+      "source_level": "L1",
+      "effort": "D",
+      "auth": "admin_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["management-api.x.ai"],
+      "endpoints": ["GET /v1/billing/teams/{team_id}/prepaid/balance", "POST /v1/billing/teams/{team_id}/usage"],
+      "measures": ["prepaid balance and changes", "usage over a time range in USD"],
+      "verified_at": "2026-10-22",
+      "confidence": "medium",
+      "notes": "Needs a management key and the team id. Rate-limit headers for the inference API were not found in the docs (gap). The X Subscription is a different billing system."
+    },
+    {
+      "id": "xai-grok-cli-session",
+      "source_level": "L3",
+      "effort": "B",
+      "auth": "session",
+      "official": false,
+      "consent_required": true,
+      "terms_risk": "unknown",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["cli-chat-proxy.grok.com"],
+      "endpoints": ["GET /v1/billing?format=credits"],
+      "measures": ["credit pool for the billing period"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Internal endpoint behind the Grok CLI login: one pool per billing period, no 5-hour window. A bare API key is not enough. If the token is rejected, ask the CLI to refresh it. Terms not read."
+    }
+  ]
+}

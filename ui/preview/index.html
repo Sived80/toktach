@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+    <title>TokTach: preview of the widget</title>
+    <link rel="stylesheet" href="../styles/tokens.css">
+    <link rel="stylesheet" href="../styles/base.css">
+    <link rel="stylesheet" href="../styles/widget.css">
+    <link rel="stylesheet" href="../styles/dashboard.css">
+    <link rel="stylesheet" href="preview.css">
+    <script type="module" src="preview.js"></script>
+  </head>
+  <body>
+    <form id="controls" autocomplete="off">
+      <strong>Invented data</strong>
+      <label>Situation
+        <select name="sample">
+          <option value="mixed">Different data for each AI</option>
+          <option value="accounts">Two accounts of an AI</option>
+          <option value="app">Only the app of an AI</option>
+          <option value="choose">An AI asked nothing</option>
+          <option value="four">Four AIs with a quota</option>
+          <option value="six">Six AIs</option>
+          <option value="today">As today: a quota only for OpenAI</option>
+          <option value="full">Close to the limit</option>
+          <option value="problems">Old or missing data</option>
+          <option value="empty">No AI</option>
+          <option value="unreadable">Data that cannot be read</option>
+        </select>
+      </label>
+      <label>Background
+        <select name="desktop">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+    </form>
+    <div id="stage" data-desktop="dark"></div>
+    <div id="page" tabindex="-1" hidden></div>
+  </body>
+</html>

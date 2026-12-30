@@ -1,0 +1,22 @@
+[package]
+name = "toktach"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+license = "GPL-3.0-only"
+publish = false
+build = "build/main.rs"
+description = "The window: joins the reader of this machine and the interface. No rule about the data lives here."
+
+[build-dependencies]
+serde_json = "1"
+tauri-build = { version = "2", default-features = false }
+
+[dependencies]
+monitor-core = { path = "../crates/core" }
+monitor-http = { path = "../crates/http" }
+monitor-reader = { path = "../crates/reader" }
+serde_json = "1"
+tauri = { version = "2", default-features = false, features = ["custom-protocol", "wry", "x11"] }
+# The signature of the updates: only checking it, with no dependency of its own.
+minisign-verify = "0.3"

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "deepseek",
+  "name": "DeepSeek",
+  "common_use_rank": 8,
+  "category": "api",
+  "detect": {
+    "executables": [],
+    "paths": [],
+    "env_names": ["DEEPSEEK_API_KEY"],
+    "local_ports": [],
+    "processes": []
+  },
+  "routes": [
+    {
+      "id": "deepseek-balance",
+      "source_level": "L1",
+      "effort": "C",
+      "auth": "api_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["api.deepseek.com"],
+      "endpoints": ["GET /user/balance"],
+      "measures": ["account can call the API (flag)", "balance per currency: total, granted, topped up"],
+      "verified_at": "2026-10-22",
+      "confidence": "medium",
+      "notes": "Official, simple, no request cost. Bearer authentication is likely but not confirmed on the page. 402 means insufficient balance. Balance only, no windows."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "mistral",
+  "name": "Mistral AI",
+  "common_use_rank": 6,
+  "category": "api",
+  "detect": {
+    "executables": [],
+    "paths": [],
+    "env_names": ["MISTRAL_API_KEY"],
+    "local_ports": [],
+    "processes": []
+  },
+  "routes": [
+    {
+      "id": "mistral-admin-api",
+      "source_level": "L1",
+      "effort": "D",
+      "auth": "admin_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["api.mistral.ai"],
+      "endpoints": ["GET /v1/admin/usage", "GET /v1/admin/spend-limit", "GET /v1/admin/rate-limit"],
+      "measures": ["billing usage", "monthly spend limit", "rate limits"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Admin API key in x-api-key. The host is assumed from the paths and is not confirmed on the page. Limits are per workspace (one page says per organization): verify."
+    },
+    {
+      "id": "mistral-response-headers",
+      "source_level": "L1",
+      "effort": "C",
+      "auth": "api_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": [],
+      "endpoints": [],
+      "measures": ["remaining requests (X-RateLimit-Remaining)"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Header names not verified on a live response. Costs a real request: opt-in."
+    }
+  ]
+}

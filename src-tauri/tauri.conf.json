@@ -1,0 +1,37 @@
+{
+  "productName": "TokTach",
+  "identifier": "toktach.desktop",
+  "build": { "frontendDist": ["page", "../ui/src", "../ui/styles"] },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src ipc: http://ipc.localhost",
+      "capabilities": ["bar", "dashboard"]
+    }
+  },
+  "plugins": {
+    "updater": { "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDg3MEMwMkRFMEEyRjUxRkMKUldUOFVTOEszZ0lNaDhwQW5XTHBZOFdNei9zRlFVTXNLSjNIQ2lBRldkdThOZnZ5L2hkU0lDWmwK" },
+    "report": { "pubkey": "b814df3b9aae4aa4a9a52c8fd438cd143f5b526926ce70434c70ff9a3f939a24" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "appimage"],
+    "publisher": "Sived80",
+    "copyright": "Copyright (C) 2026 Sived80",
+    "license": "GPL-3.0-only",
+    "windows": {
+      "nsis": { "installMode": "currentUser", "languages": ["English", "Italian"], "installerHooks": "installer/hooks.nsh" }
+    },
+    "icon": ["gen/icons/icon.ico", "gen/icons/icon.png"],
+    "resources": {
+      "../catalog/*.json": "catalog/",
+      "../extension/claude/.claude-plugin/plugin.json": "claude-extension/.claude-plugin/plugin.json",
+      "../extension/claude/hooks/hooks.json": "claude-extension/hooks/hooks.json",
+      "../extension/claude/hooks/register.js": "claude-extension/hooks/register.js",
+      "../LICENSE": "LICENSE.txt",
+      "gen/licenses.txt": "licenses/components.txt",
+      "gen/rust-library.html": "licenses/rust-library.html"
+    }
+  }
+}

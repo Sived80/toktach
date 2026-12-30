@@ -1,0 +1,9 @@
+/* As large as the screen, of which the window shows the part beside the chosen side */
+html, body { margin: 0; overflow: hidden; background: transparent; }
+#stage { position: absolute; }
+#stage[data-side="top"] { inset: 0 auto auto 50%; translate: -50% 0; }
+#stage[data-side="bottom"] { inset: auto auto 0 50%; translate: -50% 0; }
+#stage[data-side="left"] { inset: 50% auto auto 0; translate: 0 -50%; }
+#stage[data-side="right"] { inset: 50% 0 auto auto; translate: 0 -50%; }
+/* Only the bar is shown while the panel is closed: a shadow would come and go with the panel */
+.tt-notch { box-shadow: none; }

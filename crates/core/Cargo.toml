@@ -1,0 +1,13 @@
+[package]
+name = "monitor-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "GPL-3.0-only"
+publish = false
+description = "Low-level building blocks for reading AI usage: pure, small and tested. No UI, no concrete network."
+
+# Every dependency is approved one by one; versions are pinned by Cargo.lock.
+# The real HTTP client lives in crates/http, so this crate stays free of any network library.
+[dependencies]
+serde_json = "1"

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "groq",
+  "name": "Groq",
+  "common_use_rank": 7,
+  "category": "api",
+  "detect": {
+    "executables": [],
+    "paths": [],
+    "env_names": ["GROQ_API_KEY"],
+    "local_ports": [],
+    "processes": []
+  },
+  "routes": [
+    {
+      "id": "groq-response-headers",
+      "source_level": "L1",
+      "effort": "C",
+      "auth": "api_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["api.groq.com"],
+      "endpoints": [],
+      "measures": ["requests and tokens limit and remaining (x-ratelimit headers, always present)", "reset times", "retry-after on 429 (seconds)"],
+      "verified_at": "2026-10-22",
+      "confidence": "medium",
+      "notes": "Limits are RPM, RPD, TPM and TPD; cached tokens do not count. Headers come with real requests, so reading them costs a call: opt-in. Whether a cheap non-inference endpoint also returns them was not verified (gap). No official usage or balance endpoint was found: the console shows usage per project. Free-tier limits trip within fractions of a second at Groq speeds."
+    },
+    {
+      "id": "groq-console-session",
+      "source_level": "L3",
+      "effort": "D",
+      "auth": "session",
+      "official": false,
+      "consent_required": true,
+      "terms_risk": "unknown",
+      "provenance": "measured",
+      "status": "excluded",
+      "hosts": [],
+      "endpoints": [],
+      "measures": ["console usage and spend"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Excluded: a competitor reads the web console with a session token. Replaying web sessions is fragile and not acceptable here."
+    }
+  ]
+}

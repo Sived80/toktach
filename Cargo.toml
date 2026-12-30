@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/http", "crates/reader", "crates/cli", "src-tauri"]
+
+# The release profile must live in the workspace root (Cargo ignores it in members).
+[profile.release]
+lto = "thin"
+strip = true

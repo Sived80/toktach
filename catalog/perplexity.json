@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "perplexity",
+  "name": "Perplexity",
+  "common_use_rank": 11,
+  "category": "assistant",
+  "detect": {
+    "executables": [],
+    "paths": [],
+    "env_names": ["PERPLEXITY_API_KEY"],
+    "local_ports": [],
+    "processes": []
+  },
+  "routes": [
+    {
+      "id": "perplexity-no-usage-endpoint",
+      "source_level": "L1",
+      "effort": "C",
+      "auth": "api_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "absent",
+      "status": "later",
+      "hosts": [],
+      "endpoints": [],
+      "measures": [],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "No balance or per-key spend endpoint was found. Tiers depend on cumulative credit purchases (Tier 1 from 50 USD up to Tier 5 from 5000 USD) and rate limits are shared across the organization's keys. The FAQ entry on spend per key was cut off in the search: read it before concluding."
+    },
+    {
+      "id": "perplexity-web-session",
+      "source_level": "L3",
+      "effort": "D",
+      "auth": "session",
+      "official": false,
+      "consent_required": true,
+      "terms_risk": "unknown",
+      "provenance": "measured",
+      "status": "excluded",
+      "hosts": [],
+      "endpoints": [],
+      "measures": ["web account usage"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Excluded: a competitor imports browser cookies to read the web account. Not acceptable here."
+    }
+  ]
+}

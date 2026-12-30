@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "cursor",
+  "name": "Cursor",
+  "common_use_rank": 5,
+  "category": "coding-tool",
+  "detect": {
+    "executables": ["cursor"],
+    "paths": ["~/.config/Cursor", "~/Library/Application Support/Cursor"],
+    "env_names": [],
+    "local_ports": [],
+    "processes": ["cursor"]
+  },
+  "routes": [
+    {
+      "id": "cursor-admin-api",
+      "source_level": "L1",
+      "effort": "D",
+      "auth": "admin_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "later",
+      "hosts": ["api.cursor.com"],
+      "endpoints": [],
+      "measures": ["daily usage and spend for a team (team administrators only)"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Team administrators only. A Cursor staff reply admits the docs lag the real schema and sources disagree on the spend path: verify on a live response before using. Several fields exist only for tiered self-serve teams."
+    },
+    {
+      "id": "cursor-web-session",
+      "source_level": "L3",
+      "effort": "D",
+      "auth": "session",
+      "official": false,
+      "consent_required": true,
+      "terms_risk": "high",
+      "provenance": "measured",
+      "status": "excluded",
+      "hosts": [],
+      "endpoints": [],
+      "measures": ["plan usage percentages and billing cycle end"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Excluded: competitors call a web dashboard endpoint with a session cookie built from the app's stored login. Building or replaying web sessions is fragile and not acceptable for this project."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "bundle": { "createUpdaterArtifacts": true },
+  "plugins": {
+    "updater": {
+      "address": "https://github.com/Sived80/toktach/releases/latest/download/latest.json",
+      "hosts": ["github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"]
+    }
+  }
+}

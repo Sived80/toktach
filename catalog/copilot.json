@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "copilot",
+  "name": "GitHub Copilot",
+  "common_use_rank": 4,
+  "category": "coding-tool",
+  "detect": {
+    "executables": ["copilot"],
+    "paths": ["~/.copilot"],
+    "env_names": ["COPILOT_GITHUB_TOKEN"],
+    "local_ports": [],
+    "processes": []
+  },
+  "routes": [
+    {
+      "id": "copilot-cli-session",
+      "source_level": "L3",
+      "effort": "B",
+      "auth": "session",
+      "official": false,
+      "consent_required": true,
+      "terms_risk": "unknown",
+      "provenance": "measured",
+      "status": "first_round",
+      "hosts": ["api.github.com"],
+      "endpoints": ["GET /copilot_internal/user"],
+      "measures": ["premium interactions entitlement, remaining and percent", "chat and completions allowances for Free plans", "monthly reset date", "plan name"],
+      "verified_at": "2026-10-22",
+      "confidence": "low",
+      "notes": "Internal endpoint read by Copilot's own editors and CLI, with a GitHub login that has Copilot. 401/403 means rejected login; 404 means valid login without Copilot (try another). Ignore unknown quota snapshots one by one. One monthly pool, no short window."
+    },
+    {
+      "id": "copilot-billing-api",
+      "source_level": "L1",
+      "effort": "D",
+      "auth": "api_key",
+      "official": true,
+      "consent_required": false,
+      "terms_risk": "none",
+      "provenance": "measured",
+      "status": "first_round",
+      "hosts": ["api.github.com"],
+      "endpoints": ["GET /users/{username}/settings/billing/premium_request/usage"],
+      "measures": ["premium request usage by month, day and model"],
+      "verified_at": "2026-10-22",
+      "confidence": "medium",
+      "notes": "Official REST billing reports for user, organization and enterprise; organization and enterprise levels need admin roles. Since 2026-06-01 billing is usage-based (model and tokens): the premium-request endpoints still apply to annual plans on the older model. Access rules for a plain user token not confirmed on a live call."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+/* Only the page around the widget. */
+body { display: grid; grid-template-rows: auto 1fr; height: 100vh; margin: 0; font: 14px system-ui, sans-serif; color: #eee; background: #222; }
+#controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 12px 16px; }
+#stage { position: relative; overflow: hidden; background: radial-gradient(#2a2a30 1px, #08080a 1px) 0 0 / 22px 22px; }
+#stage[data-desktop="light"] { background: linear-gradient(135deg, #dfe8f3, #f7f2e9); }
+#page { position: fixed; z-index: 2; inset: 0; overflow: auto; outline: 0; scrollbar-color: #44444c #0b0b0e; }
+#page[hidden] { display: none; }
+/* Over the dashboard, in the part that its settings leave free */
+#stage.editing { position: fixed; z-index: 3; inset: 0 var(--tt-aside) 0 0; background: none; pointer-events: none; }
+#stage.editing > * { pointer-events: auto; }
+@media (max-width: 679px) {
+  #stage.editing { inset: 0 0 calc(100vh - var(--tt-above)) 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #stage.editing { animation: arrive 260ms ease-out; }
+  @keyframes arrive { from { opacity: 0; } }
+}
