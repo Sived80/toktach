@@ -1,0 +1,273 @@
+/* One screen: the quotas come first, use and models get two fifths. Only a window too small for that scrolls. */
+.tt-dashboard { height: 100%; background: var(--tt-ground); color-scheme: dark; }
+.tt-sheet {
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(auto, 1fr) minmax(234px, 42%) / minmax(0, 3fr) minmax(0, 2fr);
+  gap: 12px;
+  min-height: 100%;
+  height: 100%;
+  padding: 10px 16px 16px;
+}
+.tt-sheet > .tt-head { grid-column: 1 / -1; }
+.tt-sheet > .tt-on-quotas { grid-column: span 2; }
+.tt-dashboard :is(h1, h2, h3) { margin: 0; font: inherit; }
+.tt-dashboard .tt-head > h1 { flex: 1; font-size: 16px; }
+.tt-dashboard h1 > .tt-logo { width: 22px; height: 24.2px; margin-right: 2px; }
+.tt-version { display: flex; align-self: start; margin-left: -2px; font-size: 10px; line-height: 14px; }
+.tt-version > sup { font-size: inherit; line-height: inherit; }
+/* A newer version */
+.tt-root .tt-newer { display: flex; align-items: center; gap: 5px; border-radius: 6px; font-size: inherit; font-weight: 500; line-height: inherit; color: var(--tt-muted); }
+.tt-root .tt-newer:hover { color: var(--tt-text); }
+.tt-newer::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--tt-on); }
+.tt-progress { appearance: none; width: 100%; height: 6px; border: 0; border-radius: 3px; overflow: hidden; background: var(--tt-raised-more); }
+.tt-progress::-webkit-progress-bar { background: var(--tt-raised-more); }
+.tt-progress::-webkit-progress-value { border-radius: 3px; background: var(--tt-on); }
+.tt-about .tt-news { display: block; padding: 0 0 0 16px; overflow: visible; max-height: none; background: none; list-style: disc; color: var(--tt-muted); }
+.tt-about .tt-news > li { display: list-item; font-weight: 400; line-height: 1.6; }
+.tt-section {
+  container-type: inline-size;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 16px 16px;
+}
+.tt-section > .tt-head { min-height: 26px; }
+.tt-section > .tt-head > .tt-select { margin-right: 0; }
+
+/* Settings: a column that slides in. On a wide page the rest makes room for it. */
+.tt-dashboard { overflow-x: clip; }
+.tt-settings { position: absolute; z-index: 2; inset: 46px 16px 16px auto; width: 284px; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 10px; padding-right: 8px; }
+.tt-settings[hidden] { display: none; }
+.tt-settings > .tt-head { padding-right: 4px; }
+.tt-groups { display: grid; align-content: start; gap: 18px; padding-right: 8px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--tt-raised-more) transparent; }
+.tt-settings [hidden] { display: none; }
+.tt-settings > .tt-head > .tt-name { flex: 1; }
+.tt-root .tt-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; align-items: center; padding: 10px 12px; border-radius: 9px; background: var(--tt-raised-more); text-align: left; }
+.tt-entry > .tt-icon { grid-area: 1 / 2 / span 2; }
+.tt-entry:hover > .tt-icon { translate: 2px 0; }
+.tt-group { display: grid; gap: 12px; }
+.tt-group + .tt-group { padding-top: 16px; border-top: 1px solid var(--tt-line); }
+.tt-choice { min-width: 0; margin: 0; padding: 0; border: 0; }
+.tt-choice > legend { padding: 0 0 6px; }
+.tt-segments { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 2px; border-radius: 9px; background: var(--tt-ground); }
+.tt-segments > label { position: relative; display: grid; place-items: center; height: 26px; border-radius: 7px; font-size: 12px; color: var(--tt-muted); cursor: pointer; }
+.tt-stacked { grid-auto-flow: row; }
+.tt-stacked > label { justify-items: start; padding-left: 10px; }
+.tt-segments input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.tt-segments > label:hover { color: var(--tt-text); }
+.tt-segments > label:has(:checked) { background: var(--tt-raised-more); color: var(--tt-text); }
+.tt-segments > label:has(:focus-visible) { outline: 2px solid var(--tt-text); }
+.tt-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 22px; cursor: pointer; }
+.tt-switch > .tt-quiet { white-space: normal; }
+.tt-switch > input { appearance: none; flex: none; position: relative; width: 32px; height: 18px; margin: 0; border-radius: 999px; background: var(--tt-raised-more); cursor: inherit; }
+.tt-switch > input::before { content: ""; position: absolute; inset: 3px auto auto 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--tt-muted); }
+.tt-switch > input:checked { background: var(--tt-on); }
+.tt-switch > input:checked::before { translate: 14px 0; background: var(--tt-text); }
+.tt-switch > input:focus-visible { outline: 2px solid var(--tt-text); outline-offset: 2px; }
+.tt-settings > footer { display: flex; justify-content: space-between; padding: 10px 8px 0 0; border-top: 1px solid var(--tt-line); }
+.tt-note { margin: 0; font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--tt-warning); }
+.tt-root .tt-link { font-size: 12px; font-weight: 500; color: var(--tt-muted); }
+.tt-root .tt-link:hover { color: var(--tt-text); text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 1100px) {
+  .tt-sheet:has(> .tt-settings:not([hidden])) { padding-right: var(--tt-aside); }
+  .tt-sheet:has(> .tt-settings:not([hidden])) > .tt-head { margin-right: calc(16px - var(--tt-aside)); }
+}
+@media (forced-colors: active) {
+  .tt-segments > label:has(:checked) { outline: 2px solid; }
+  .tt-switch > input { border: 1px solid; }
+  .tt-switch > input::before { background: ButtonText; }
+}
+
+/* Information: a small sheet over the dimmed page */
+.tt-about { width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: var(--tt-radius); background: linear-gradient(var(--tt-raised-top), var(--tt-raised-low)); box-shadow: inset 0 1px var(--tt-line), var(--tt-shadow); color: inherit; }
+.tt-about::backdrop { background: rgb(0 0 0 / 55%); backdrop-filter: blur(3px); }
+.tt-about-body { display: grid; gap: 16px; padding: 24px; }
+.tt-about header { position: relative; display: grid; justify-items: center; gap: 2px; }
+.tt-about header > .tt-logo { width: 52px; height: 57.2px; margin-bottom: 6px; }
+.tt-about header > strong { font-size: 18px; }
+.tt-about header > .tt-tool { position: absolute; top: -10px; right: -10px; }
+.tt-about section { display: grid; gap: 6px; }
+.tt-about p { margin: 0; font-size: 12px; font-weight: 400; line-height: 1.5; color: var(--tt-muted); }
+.tt-code { padding: 8px 10px; border-radius: 9px; background: var(--tt-ground); font: 500 11px/1.5 Consolas, "Cascadia Mono", monospace; overflow-wrap: anywhere; user-select: all; }
+.tt-about ul { display: grid; gap: 2px; max-height: 132px; margin: 0; padding: 8px 10px; overflow-y: auto; border-radius: 9px; background: var(--tt-ground); list-style: none; scrollbar-width: thin; scrollbar-color: var(--tt-raised-more) transparent; }
+.tt-about li { display: flex; gap: 12px; font-size: 12px; font-weight: 500; }
+
+.tt-credits > section { text-align: center; text-wrap: balance; }
+.tt-credits .tt-reads { justify-content: center; }
+.tt-credits ul { max-height: 88px; text-align: left; }
+
+.tt-about h2 { font-size: 16px; }
+.tt-choices { display: flex; justify-content: flex-end; gap: 8px; }
+.tt-root .tt-choices > button { height: 32px; padding: 0 14px; border-radius: 9px; background: var(--tt-raised-more); }
+.tt-root .tt-choices > .tt-main { background: var(--tt-on); }
+
+/* While the bar and the panel are shown over it, the rest is only a background */
+[data-editing="true"] .tt-sheet > :is(.tt-on-quotas, .tt-on-usage, .tt-on-models),
+[data-editing="true"] .tt-brand { opacity: 0.15; pointer-events: none; }
+
+/* Choices of the user */
+[data-models="off"] .tt-on-models { display: none; }
+[data-models="off"] .tt-on-usage { grid-column: 1 / -1; }
+.tt-dashboard[data-facts="off"] .tt-quota > .tt-facts { display: none; }
+
+/* Quotas: the providers always one below the other */
+.tt-quotas { --tt-between: 16px; display: grid; grid-auto-rows: 1fr; gap: 14px 28px; }
+.tt-quota {
+  display: grid;
+  grid-template: "name age ." 18px "gauges gauges gauges" auto "facts facts facts" auto / auto auto minmax(0, 1fr);
+  gap: 8px 12px;
+  align-content: center;
+  align-items: center;
+  min-width: 0;
+}
+.tt-quota > .tt-name { grid-area: name; }
+.tt-quota > .tt-name > .tt-key { display: inline-block; margin-right: 8px; }
+.tt-quota > .tt-age { grid-area: age; }
+.tt-quota > .tt-gauges { grid-area: gauges; align-self: start; }
+.tt-quota > .tt-facts { grid-area: facts; }
+.tt-gauges > .tt-limits + .tt-problem { margin-top: 7px; }
+@container (min-width: 460px) and (max-width: 899px) {
+  .tt-quota { grid-template: "name age facts" 18px "gauges gauges gauges" auto / auto auto minmax(0, 1fr); }
+}
+@container (min-width: 460px) {
+  /* A thin line keeps each name with its bars */
+  .tt-quotas { row-gap: 9px; }
+  .tt-quota + .tt-quota { padding-top: 9px; border-top: 1px solid var(--tt-line); }
+  .tt-quotas .tt-limits { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--tt-between); }
+  /* Bars of the same length can be compared from one provider to the next */
+  .tt-quotas:has(.tt-limits > :nth-child(3)) .tt-limits:not(:has(> :nth-child(4))) { grid-auto-columns: calc((100% - 2 * var(--tt-between)) / 3); }
+}
+@container (min-width: 900px) {
+  /* The name goes on the left, in a column of one width, and each provider takes a single line */
+  .tt-quota { grid-template: "name age gauges" 18px "facts facts gauges" minmax(18px, auto) / auto minmax(0, 1fr) calc(100% - 212px); gap: 0 12px; --tt-between: 28px; }
+  .tt-quota > .tt-facts { flex-wrap: nowrap; padding-left: 18px; }
+}
+
+/* Use: the numbers, then the chart in all the height that is left */
+.tt-usage { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 12px; }
+.tt-usage > .tt-message { grid-row: 1 / -1; }
+.tt-readout { display: grid; gap: 4px; }
+.tt-sum { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.tt-parts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
+.tt-parts .tt-value { min-width: 62px; }
+.tt-readout .tt-quiet { white-space: normal; }
+.tt-total { font-size: 26px; font-weight: 600; line-height: 1.1; }
+.tt-part { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+/* The numbers of the scale stay outside, on the left: over the curves they could not be read */
+.tt-plot { --tt-names: 24px; position: relative; margin-left: 56px; min-height: 100px; border-radius: 9px; cursor: crosshair; }
+.tt-plot:focus-visible { outline: 2px solid var(--tt-text); outline-offset: 6px; }
+.tt-plot > :is(.tt-areas, .tt-cursor, .tt-pulse) { position: absolute; top: 0; height: calc(100% - var(--tt-names)); pointer-events: none; }
+.tt-areas { left: 0; width: 100%; overflow: visible; border-bottom: 1px solid var(--tt-line); }
+.tt-area { stroke: none; }
+.tt-layer stop { stop-color: var(--tt-accent); }
+.tt-edge { fill: none; stroke: var(--tt-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.tt-sofar { stroke-dasharray: 1 6; }
+.tt-layer[data-dim="true"] { opacity: 0.2; }
+.tt-scale { position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid var(--tt-line); text-indent: -56px; }
+.tt-half { top: calc((100% - var(--tt-names)) / 2); }
+
+/* Each day reaches half way to its neighbours, so the first and the last are half as wide */
+.tt-days { position: absolute; inset: 0; display: flex; }
+.tt-day { flex: 2; display: grid; align-content: end; justify-content: center; min-width: 0; height: 100%; }
+.tt-day:first-child { flex: 1; justify-content: start; }
+.tt-day:last-child { flex: 1; justify-content: end; }
+.tt-day:only-child { justify-content: center; }
+
+.tt-cursor { left: var(--tt-at); width: 1px; background: var(--tt-muted); }
+.tt-point { position: absolute; left: 0; bottom: var(--tt-high); width: 10px; height: 10px; margin: -5px; border: 2px solid var(--tt-list); border-radius: 50%; background: var(--tt-accent); }
+.tt-tip {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: var(--tt-at);
+  display: grid;
+  gap: 5px;
+  min-width: 190px;
+  padding: 10px 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: 12px;
+  background: var(--tt-list);
+  box-shadow: var(--tt-shadow);
+  pointer-events: none;
+  translate: 14px 0;
+}
+.tt-tip[data-before="true"] { translate: calc(-100% - 14px) 0; }
+.tt-tip > strong { font-size: 20px; }
+.tt-tip .tt-value:last-child { margin-left: auto; }
+.tt-dashboard :is(.tt-cursor, .tt-tip, .tt-point, .tt-pulse)[hidden] { display: none; }
+
+@container (max-width: 459px) {
+  .tt-day[data-minor="true"] > .tt-quiet { visibility: hidden; }
+  /* The card slides from one edge to the other and never leaves the chart */
+  .tt-tip,
+  .tt-tip[data-before="true"] { translate: calc(-1 * var(--tt-at)) 0; }
+}
+
+/* Today is still going on */
+.tt-pulse { left: 100%; width: 0; }
+.tt-pulse::before,
+.tt-pulse::after { content: ""; position: absolute; bottom: var(--tt-high); left: 0; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--tt-text); }
+
+/* The rows share the height. With little width the counts of tokens go, and the chart still has them. */
+.tt-models { min-height: 0; }
+.tt-table { width: 100%; height: 100%; max-height: 380px; border-collapse: collapse; table-layout: fixed; }
+.tt-table :is(th, td) { padding: 0 0 0 10px; text-align: right; font-weight: 600; white-space: nowrap; }
+.tt-table :is(th, td):first-child { width: 33%; padding-left: 0; text-align: left; }
+.tt-table th:nth-child(2) { width: 21%; }
+.tt-table thead th { height: 22px; font-weight: 400; }
+.tt-table td { font-size: 13px; }
+.tt-table td.tt-quiet { font-size: 12px; font-weight: 400; }
+.tt-model { display: flex; align-items: center; gap: 7px; }
+.tt-table .tt-track { block-size: 4px; margin-top: 3px; background: none; }
+.tt-table tbody tr:hover { background: var(--tt-raised-more); }
+@container (max-width: 459px) {
+  .tt-table .tt-count { display: none; }
+  .tt-table :is(th, td):first-child { width: 60%; }
+  .tt-table th:nth-child(2) { width: 40%; }
+}
+
+/* Too narrow for two sheets side by side, or too low for one screen: then the page may scroll */
+@media (max-width: 679px) {
+  .tt-sheet { grid-template: auto auto 300px 280px / minmax(0, 1fr); height: auto; }
+  [data-models="off"] .tt-sheet { grid-template-rows: auto auto 300px; }
+  .tt-sheet > .tt-on-quotas { grid-column: 1; }
+  [data-editing="true"] .tt-settings { position: fixed; inset: var(--tt-above) 16px 16px; width: auto; }
+}
+
+/* Motion: things arrive, move from where they were, and follow the pointer */
+@media (prefers-reduced-motion: no-preference) {
+  .tt-section { animation: tt-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  :is(.tt-section, .tt-brand) { transition: opacity 260ms; }
+  .tt-entry > .tt-icon { transition: translate 160ms ease-out; }
+  .tt-on-usage { animation-delay: 70ms; }
+  .tt-on-models { animation-delay: 140ms; }
+  @keyframes tt-rise { from { opacity: 0; translate: 0 14px; } }
+  .tt-sheet { transition: padding-right 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .tt-sheet > .tt-head { transition: margin-right 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .tt-settings { animation: none; transition: translate 320ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 240ms ease-out, display 320ms allow-discrete; }
+  .tt-settings[hidden] { translate: calc(100% + 24px) 0; opacity: 0; }
+  @starting-style {
+    .tt-settings:not([hidden]) { translate: calc(100% + 24px) 0; opacity: 0; }
+  }
+  .tt-settings:not([hidden]) .tt-group { animation: tt-rise 380ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .tt-settings .tt-group:nth-child(1) { animation-delay: 80ms; }
+  .tt-settings .tt-group:nth-child(2) { animation-delay: 130ms; }
+  .tt-settings .tt-group:nth-child(n + 3) { animation-delay: 180ms; }
+  .tt-switch > input, .tt-switch > input::before { transition: background 160ms, translate 160ms ease-out; }
+  .tt-about[open] { animation: tt-pop 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .tt-about[open]::backdrop { animation: tt-dim 220ms ease-out; }
+  @keyframes tt-pop { from { opacity: 0; scale: 0.94; translate: 0 10px; } }
+  @keyframes tt-dim { from { opacity: 0; } }
+  .tt-segments > label { transition: background 120ms, color 120ms; }
+  .tt-layer { transition: opacity 180ms; }
+  .tt-table tbody tr { transition: background 120ms; }
+  .tt-cursor { transition: left 160ms ease-out; }
+  .tt-point { transition: bottom 160ms ease-out; }
+  .tt-tip { transition: left 160ms ease-out, translate 200ms ease-out; }
+  .tt-pulse::before { animation: tt-pulse 2.4s ease-out infinite; }
+  @keyframes tt-pulse { from { opacity: 0.6; scale: 1; } 70%, to { opacity: 0; scale: 4; } }
+}
+
+.tt-reads { display: flex; gap: 8px; margin-top: 4px; }
+.tt-root .tt-reads > button { height: 30px; padding: 0 12px; border-radius: 9px; background: var(--tt-raised-more); font-size: 12px; }

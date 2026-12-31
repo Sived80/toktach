@@ -1,0 +1,170 @@
+/* What every view shares: surfaces, text, buttons, lines, dropdowns and bars */
+.tt-root {
+  font: 600 var(--tt-size) / 1.3 var(--tt-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--tt-text);
+}
+.tt-root :is(*, *::before) { box-sizing: border-box; }
+
+/* Every raised sheet: the sections of the dashboard, the bar, the panel and the list of a dropdown */
+.tt-section,
+.tt-notch,
+.tt-card {
+  border-radius: var(--tt-radius);
+  background: linear-gradient(var(--tt-raised-top), var(--tt-raised-low));
+  box-shadow: inset 0 1px var(--tt-line), var(--tt-shadow);
+}
+
+/* Buttons look like their content */
+.tt-root button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.tt-root button:focus-visible { outline: 2px solid var(--tt-text); outline-offset: -2px; }
+
+.tt-head { display: flex; align-items: center; gap: 6px; }
+.tt-head > .tt-name { font-size: 14px; }
+.tt-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tt-root .tt-tool { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; color: var(--tt-muted); }
+.tt-root .tt-tool:is(:hover, [aria-pressed="true"]) { background: var(--tt-raised-more); color: var(--tt-text); }
+
+.tt-quiet { font-size: 12px; font-weight: 400; color: var(--tt-muted); white-space: nowrap; }
+.tt-message { margin: 0; font-weight: 400; color: var(--tt-muted); }
+.tt-problem { display: flex; align-items: center; gap: 6px; }
+.tt-root .tt-problem > .tt-do { margin-left: 6px; color: var(--tt-text); white-space: nowrap; }
+.tt-root .tt-do:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tt-problem > svg { flex: none; color: var(--tt-warning); }
+
+/* A line of any page is as tall as an item of the bar, and its marks stand under the title */
+.tt-line { display: flex; align-items: center; gap: 5px; min-height: 26px; }
+.tt-percent { color: var(--tt-now, inherit); }
+
+/* A bar: the colour of its provider on a pale track of the same colour */
+.tt-track { position: relative; display: block; block-size: 8px; border-radius: 999px; background: color-mix(in srgb, var(--tt-accent) 16%, transparent); overflow: hidden; }
+.tt-fill { display: block; inline-size: var(--tt-used); block-size: 100%; border-radius: inherit; background: linear-gradient(var(--tt-along, 90deg), color-mix(in srgb, var(--tt-accent) 60%, var(--tt-ground)), var(--tt-accent)); }
+/* Where the bar would be with an even use. The dark sides keep it apart from the bar. */
+.tt-even { position: absolute; inset-block: 0; inset-inline-start: clamp(0px, var(--tt-elapsed) - 1px, 100% - 2px); inline-size: 2px; background: var(--tt-text); box-shadow: 0 0 0 1.5px var(--tt-raised-low); }
+.tt-key { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--tt-accent); }
+.tt-key[data-second="true"] { background: none; box-shadow: inset 0 0 0 2px var(--tt-accent); }
+[data-accent="none"] { --tt-accent: var(--tt-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .tt-fill { animation: tt-fill 800ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes tt-fill { from { inline-size: var(--tt-was); } }
+}
+
+/* The app: its logo and its name */
+.tt-brand { display: flex; align-items: center; gap: 6px; }
+.tt-logo { flex: none; width: 16px; height: 17.6px; }
+
+/* A sign: icon and value, 4 pixels apart. Between two signs there are always 12. */
+.tt-sign { display: inline-flex; align-items: center; gap: 4px; min-width: 0; font-size: 12px; font-weight: 500; line-height: 1.34; color: var(--tt-muted); white-space: nowrap; }
+.tt-sign > .tt-icon { flex: none; width: 1em; height: 1em; stroke-width: 1.5; }
+.tt-text { overflow: hidden; text-overflow: ellipsis; }
+.tt-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Block: limits. What is measured on the left; the rest ends where the bar ends. */
+.tt-limits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.tt-gauge { container-type: inline-size; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+.tt-figures { display: flex; align-items: center; }
+.tt-figures > .tt-percent { flex: none; width: 2.875em; font-size: 16px; line-height: 1.125; }
+.tt-signs { display: flex; flex: 1; justify-content: flex-end; gap: 12px; min-width: 0; margin-left: 12px; }
+.tt-signs > :is(.tt-left, .tt-instant) { flex: none; justify-content: flex-end; }
+.tt-figures > .tt-window { flex: none; }
+.tt-signs > .tt-left { width: 5.5em; }
+.tt-signs > .tt-instant { width: 6.6em; }
+.tt-signs > .tt-effort { flex: none; }
+@container (max-width: 249px) {
+  .tt-signs { gap: 8px; margin-left: 8px; }
+  .tt-signs > .tt-instant { width: 5.2em; }
+  .tt-signs > .tt-instant > .tt-icon,
+  .tt-signs > .tt-model-name > .tt-icon,
+  .tt-figures > .tt-window:has(> .tt-text:not(:empty)) > .tt-icon,
+  .tt-signs > .tt-effort { display: none; }
+}
+.tt-signs > .tt-ends { color: var(--tt-warning); }
+.tt-words { white-space: pre; }
+/* Without room the warning takes the place of the hour, so nothing else moves */
+@container (max-width: 419px) {
+  .tt-words,
+  .tt-root:not([data-reset="instant"]) .tt-gauge:has(.tt-ends) .tt-instant { display: none; }
+}
+
+/* Block: an AI of this computer. The same rows as a quota; its models are pieces to count. */
+.tt-pips { display: flex; gap: 3px; block-size: 8px; }
+.tt-pip { flex: 1; border-radius: 3px; background: color-mix(in srgb, var(--tt-accent) 16%, transparent); }
+.tt-pip[data-lit="true"] { background: var(--tt-accent); }
+.tt-local > .tt-message { align-self: center; }
+/* A size in gigabytes is longer than a percentage */
+.tt-local .tt-percent { width: 3.6em; }
+.tt-signs > .tt-unloads { flex: none; }
+@container (max-width: 249px) {
+  /* The name of the model comes first; when it leaves the memory stays in the tooltip */
+  .tt-signs > .tt-unloads { display: none; }
+}
+
+/* Block: facts */
+.tt-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; position: relative; }
+
+/* Settings: a quiet name and its choice, which is plain text until the pointer is on it */
+.tt-label { flex: 1; }
+.tt-select {
+  height: 24px;
+  margin-right: -6px;
+  padding-inline: 6px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  color-scheme: dark;
+  cursor: pointer;
+}
+.tt-select:is(:hover, :open) { background: var(--tt-raised-more); }
+.tt-select:focus-visible { outline: 2px solid var(--tt-text); outline-offset: -2px; }
+@supports (appearance: base-select) {
+  .tt-select,
+  .tt-select::picker(select) { appearance: base-select; }
+  .tt-select { display: flex; align-items: center; min-height: 0; }
+  .tt-select::picker-icon {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin: -3px 1px 0 7px;
+    border: solid var(--tt-muted);
+    border-width: 0 1.2px 1.2px 0;
+    rotate: 45deg;
+  }
+  .tt-select::picker(select) {
+    margin-block: 3px;
+    padding: 3px;
+    border: 1px solid var(--tt-line);
+    border-radius: 9px;
+    background: var(--tt-list);
+    box-shadow: var(--tt-shadow);
+  }
+  .tt-select option { min-height: 0; height: 24px; padding-inline: 6px; border-radius: 6px; color: var(--tt-muted); }
+  .tt-select option:is(:hover, :focus-visible) { outline: 0; background: var(--tt-raised-more); color: var(--tt-text); }
+  .tt-select option:checked { font-weight: 600; color: var(--tt-text); }
+  .tt-select option::checkmark { display: none; }
+}
+
+/* Colours and icons */
+[data-accent="1"] { --tt-accent: var(--tt-accent-1); }
+[data-accent="2"] { --tt-accent: var(--tt-accent-2); }
+[data-accent="3"] { --tt-accent: var(--tt-accent-3); }
+[data-accent="4"] { --tt-accent: var(--tt-accent-4); }
+[data-accent="5"] { --tt-accent: var(--tt-accent-5); }
+[data-accent="6"] { --tt-accent: var(--tt-accent-6); }
+.tt-icon { width: 15px; height: 15px; fill: none; stroke: currentcolor; stroke-width: 1.2; }
+.tt-teeth { stroke-width: 2; stroke-dasharray: 5 5; }
+
+:is([data-level="awaited"], [data-level="idle"]) { --tt-now: var(--tt-muted); }
+[data-level="warning"] { --tt-now: var(--tt-warning); }
+[data-level="critical"] { --tt-now: var(--tt-critical); }
+[data-stale="true"] .tt-gauge { opacity: 0.55; }
+@media (forced-colors: active) {
+  .tt-root :is(.tt-track, .tt-fill, .tt-pip, .tt-key, .tt-point, .tt-areas) { forced-color-adjust: none; }
+}
+
+/* Choices of the user for every view */
+[data-reset="left"] .tt-instant,
+[data-reset="instant"] .tt-left { display: none; }
+[data-motion="off"],
+[data-motion="off"] :is(*, *::before, *::after, *::backdrop) { animation: none !important; transition: none !important; }

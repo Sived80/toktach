@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokTach: Claude and Codex usage monitor for Windows</title>
+<meta name="description" content="A small bar for Windows that shows how much of your Claude, Codex and Antigravity limits you have used. Free, open source, no account and no telemetry.">
+<link rel="canonical" href="https://sived80.github.io/toktach/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TokTach">
+<meta property="og:title" content="TokTach: Claude and Codex usage monitor for Windows">
+<meta property="og:description" content="Keep an eye on your AI usage, in a small bar on your screen. Free and open source.">
+<meta property="og:url" content="https://sived80.github.io/toktach/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TokTach","url":"https://sived80.github.io/toktach/","description":"A small bar for Windows that shows how much of your Claude, Codex and Antigravity limits you have used.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows","downloadUrl":"https://github.com/Sived80/toktach/releases/latest","license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="stylesheet" href="app/styles/tokens.css">
+<link rel="stylesheet" href="app/styles/base.css">
+<link rel="stylesheet" href="app/styles/widget.css">
+<link rel="stylesheet" href="app/styles/dashboard.css">
+<link rel="stylesheet" href="desk.css">
+<script type="module" src="desk.js"></script>
+</head>
+<body>
+<div id="desk">
+  <div id="level" aria-hidden="true"><b></b></div>
+  <div id="pace" aria-hidden="true"></div>
+
+  <nav id="icons" aria-label="Desktop">
+    <button type="button" data-open="dashboard"><img src="icon.svg" width="28" height="28" alt="">Dashboard</button>
+    <button type="button" data-open="terminal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m6.5 9 3 3-3 3M12 15.5h5"/></svg>Terminal</button>
+    <button type="button" data-open="readme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8.5L19 7.3v13.9H6zM14 3v5h5M9 12h7M9 15h7M9 18h4"/></svg>Read me</button>
+    <a href="https://github.com/Sived80/toktach/releases/latest/download/TokTach-setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m-4.5-4.3 4.5 4.5 4.5-4.5M4 17v3.5h16V17"/></svg>Install TokTach</a>
+    <a href="https://github.com/Sived80/toktach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M13.5 5l-3 14"/></svg>Source code</a>
+  </nav>
+
+  <main>
+  <article class="window" id="readme" aria-labelledby="title">
+    <div class="grip"><span>Read me</span><button type="button" data-close aria-label="Close Read me">×</button></div>
+    <div class="paper" tabindex="0" role="region" aria-label="Read me">
+      <h1 id="title">TokTach: keep an eye on your AI usage</h1>
+      <p>TokTach is a small bar for Windows. It shows how much of your Claude, Codex and Antigravity limits you have used, and warns you when you are going too fast. It is free and open source.</p>
+      <p><a href="https://github.com/Sived80/toktach/releases/latest/download/TokTach-setup.exe">Download for Windows</a></p>
+      <h2>What you see</h2>
+      <p>The 5-hour and weekly limits, and when they reset. Open the dashboard for tokens and estimated cost, by day and by model. Costs come from public prices: they are not a bill.</p>
+      <p>The bar goes on any side of the screen, in front of your windows or behind them. Claude Code and the Claude app have separate rows, so two accounts don't get mixed up.</p>
+      <h2>Works with</h2>
+      <table>
+        <thead><tr><th scope="col">AI</th><th scope="col">Terminal</th><th scope="col">App</th><th scope="col">What you see</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Claude</th><td>Yes</td><td>Yes</td><td>limits, tokens, context</td></tr>
+        <tr><th scope="row">Codex</th><td>Yes</td><td>Yes</td><td>limits, plan, tokens, context</td></tr>
+        <tr><th scope="row">Antigravity</th><td>Yes</td><td>No</td><td>limits</td></tr>
+        <tr><th scope="row">Ollama</th><td>Yes</td><td>Yes</td><td>models and memory</td></tr>
+        </tbody>
+      </table>
+      <h2>Do I have to log in or paste a key?</h2>
+      <p>No. TokTach asks the AI programs you already have, or reads what they save on your PC. It never reads your passwords or keys. Asking for your limits uses no tokens.</p>
+      <h2>Does it send my data anywhere?</h2>
+      <p>There is no telemetry and no server. TokTach goes online only to look for updates, and you can turn that off. Your AI programs contact their own service when it asks them for your limits. <a href="https://github.com/Sived80/toktach/blob/main/PRIVACY.md">Privacy in detail</a></p>
+      <h2>Why does Windows warn me?</h2>
+      <p>The installer has no paid certificate, so Windows doesn't know it. If you downloaded it from this project, press <i>More info</i>, then <i>Run anyway</i>.</p>
+      <h2>Is it approved by the makers of these AIs?</h2>
+      <p>No, it is an independent project. Some of their terms restrict automated access, so a maker could object or limit an account, even if that is unlikely. <a href="https://github.com/Sived80/toktach/blob/main/docs/supported-ais.md#how-often-it-asks">How often it asks</a></p>
+      <h2>Is there a Mac or Linux version?</h2>
+      <p>Not for Mac. On Linux the code passes its tests, but nobody has tried it on a real desktop, and you have to <a href="https://github.com/Sived80/toktach/blob/main/docs/building.md">build it yourself</a>.</p>
+      <h2>About this desk</h2>
+      <p>The bar and the dashboard here are the real ones, running in your browser. The numbers are invented, and nothing you type leaves this page.</p>
+      <p class="small">Copyright (C) 2026 Sived80. Free software under the <a href="https://github.com/Sived80/toktach/blob/main/LICENSE">GNU GPL, version 3 only</a>, with no warranty. Not affiliated with, endorsed or approved by the makers of these AIs. Their names belong to their owners.</p>
+    </div>
+  </article>
+
+  <section class="window" id="terminal" aria-label="Terminal">
+    <div class="grip"><span>Terminal</span><button type="button" data-close aria-label="Close Terminal">×</button></div>
+    <div class="log" tabindex="0" role="region" aria-label="Conversation"></div>
+    <div class="ask">
+      <div class="ideas" role="group" aria-label="Things to ask"></div>
+      <form autocomplete="off"><label for="line">&gt;</label><input id="line" maxlength="120" aria-label="Ask something" enterkeyhint="send" spellcheck="false"></form>
+    </div>
+  </section>
+  </main>
+
+  <div id="dashboard" tabindex="-1" role="region" aria-label="Dashboard" hidden></div>
+  <div id="dock"></div>
+</div>
+<div id="shelf">
+  <button type="button" data-open="terminal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m6.5 9 3 3-3 3M12 15.5h5"/></svg><span>Terminal</span></button>
+  <button type="button" data-open="readme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8.5L19 7.3v13.9H6zM14 3v5h5M9 12h7M9 15h7M9 18h4"/></svg><span>Read me</span></button>
+  <button type="button" data-open="dashboard"><img src="icon.svg" width="18" height="18" alt=""><span>Dashboard</span></button>
+  <a class="get" href="https://github.com/Sived80/toktach/releases/latest/download/TokTach-setup.exe">Download for Windows</a>
+  <time></time>
+</div>
+<p id="said" class="unseen" aria-live="polite"></p>
+</body>
+</html>

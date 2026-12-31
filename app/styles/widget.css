@@ -1,0 +1,99 @@
+/* Frame: the box is the docked bar; the panel hangs from it, always in the same place */
+.tt-widget {
+  position: absolute;
+  z-index: 1;
+  /* Never longer than the screen: then the bar scrolls */
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  max-height: 100%;
+}
+.tt-widget:is([data-side="top"], [data-side="bottom"]) { flex-direction: column; }
+
+.tt-widget[data-side="top"] { inset: 0 auto auto 50%; translate: -50% 0; }
+.tt-widget[data-side="bottom"] { inset: auto auto 0 50%; translate: -50% 0; }
+.tt-widget[data-side="left"] { inset: 50% auto auto 0; translate: 0 -50%; }
+.tt-widget[data-side="right"] { inset: 50% 0 auto auto; translate: 0 -50%; }
+
+/* The padding keeps the pointer inside the widget on the way to the card */
+.tt-panel { position: absolute; padding: var(--tt-gap); }
+[data-side="top"] > .tt-panel { --tt-from: 0 -6px; top: 100%; left: 50%; margin-left: calc(var(--tt-card-width) / -2 - var(--tt-gap)); }
+[data-side="bottom"] > .tt-panel { --tt-from: 0 6px; bottom: 100%; left: 50%; margin-left: calc(var(--tt-card-width) / -2 - var(--tt-gap)); }
+[data-side="left"] > .tt-panel { --tt-from: -6px 0; left: 100%; top: 50%; margin-top: calc(var(--tt-card-height) / -2 - var(--tt-gap)); }
+[data-side="right"] > .tt-panel { --tt-from: 6px 0; right: 100%; top: 50%; margin-top: calc(var(--tt-card-height) / -2 - var(--tt-gap)); }
+.tt-panel[hidden] { display: none; }
+
+/* Bar: flat against its side. Its layout follows the direction of the text. It looks the same under the pointer: only the panel answers. */
+.tt-notch { display: flex; align-items: center; gap: 2px; padding-block: 4px; padding-inline: 8px; overflow: auto; scrollbar-width: none; white-space: nowrap; }
+[data-side="top"] > .tt-notch { border-top-left-radius: 0; border-top-right-radius: 0; }
+[data-side="bottom"] > .tt-notch { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+[data-side="left"] > .tt-notch { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+[data-side="right"] > .tt-notch { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+/* The text reads downwards on the right and upwards on the left */
+[data-side="right"] > .tt-notch { --tt-along: 180deg; writing-mode: vertical-rl; }
+/* Reversed, so that the first provider stays at the top */
+[data-side="left"] > .tt-notch { --tt-along: 0deg; writing-mode: sideways-lr; flex-direction: row-reverse; }
+
+.tt-widget .tt-item {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  min-block-size: 26px;
+  padding-inline: 6px;
+  border-radius: 9px;
+  writing-mode: inherit;
+}
+
+/* The number over its bar, as in the panel but smaller */
+.tt-measure { display: grid; gap: 2px; min-inline-size: 34px; line-height: 1.15; }
+.tt-measure > :is(.tt-track, .tt-pips) { block-size: 4px; }
+.tt-measure > .tt-pips { gap: 2px; }
+
+/* Choices of the user */
+.tt-item > .tt-label { flex: none; font-weight: 500; }
+.tt-measure + .tt-measure { margin-inline-start: 5px; }
+[data-figures="number"] .tt-measure { min-inline-size: 0; }
+[data-figures="number"] .tt-measure > :is(.tt-track, .tt-pips),
+[data-figures="bar"] .tt-measure > .tt-percent { display: none; }
+[data-figures="bar"] .tt-measure > :is(.tt-track, .tt-pips) { block-size: 7px; }
+[data-size="small"] > .tt-notch { zoom: 0.85; }
+[data-size="large"] > .tt-notch { zoom: 1.25; }
+[data-panel-size="large"] > .tt-panel { zoom: 1.25; }
+
+/* Card: one size for every page */
+.tt-card { width: var(--tt-card-width); height: var(--tt-card-height); overflow: hidden; }
+.tt-page { display: grid; grid-template-rows: auto 1fr; gap: 8px; height: 100%; padding: 8px 8px 10px 14px; }
+.tt-body {
+  display: grid;
+  align-content: start;
+  min-height: 0;
+  padding-right: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tt-raised-more) transparent;
+}
+/* Head: what is shown, the way to the dashboard exactly in the middle, the app */
+.tt-top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; height: 24px; padding-right: 6px; }
+.tt-subject { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.tt-subject > .tt-name { flex: 0 1 auto; font-size: 14px; }
+.tt-subject > .tt-sign { flex: none; }
+.tt-top > .tt-brand { justify-self: end; font-size: 12px; color: var(--tt-muted); }
+.tt-middle > .tt-tool { width: 34px; background: var(--tt-raised-more); }
+
+/* The card has room for three rows */
+.tt-card .tt-local > :nth-child(n + 4) { display: none; }
+
+/* States */
+.tt-item[data-stale="true"] { opacity: 0.55; }
+
+/* Quick transitions: the panel appears and leaves, a new page slides in */
+@media (prefers-reduced-motion: no-preference) {
+  .tt-panel { transition: opacity var(--tt-fast) ease-out, translate var(--tt-fast) ease-out, display var(--tt-fast) allow-discrete; }
+  .tt-panel[hidden] { opacity: 0; translate: var(--tt-from); pointer-events: none; }
+  @starting-style {
+    .tt-panel:not([hidden]) { opacity: 0; translate: var(--tt-from); }
+  }
+  .tt-page[data-enter="true"] { animation: tt-enter var(--tt-fast) ease-out; }
+  @keyframes tt-enter { from { opacity: 0; translate: var(--tt-from); } }
+}
